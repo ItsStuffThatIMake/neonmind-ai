@@ -35,5 +35,5 @@ Deploy this repository as a Node web service on a host such as Render. Set the s
 - Cloud-persisted profiles and chats with per-user row-level security
 - Conversation modes: General, Schoolwork, Work, Writing, and Coding
 - User-selectable dark and light themes, saved to the profile
-- Responsive interface, conversation starters, response styles, and custom SVG branding/favicon
+- Responsive interface, animated pastel ambient graphics, conversation starters, response styles, Markdown-formatted replies, and custom SVG branding/favicon
 - No server-side npm dependencies; uses Node.js built-ins and Supabase's browser client

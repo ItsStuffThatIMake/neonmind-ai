@@ -1,0 +1,45 @@
+:root{--purple:#c7adff;--pink:#f5bbd7}
+.model-card strong{font-size:10px!important}.model-card small{font-size:9px!important}
+.brand-mark{background:linear-gradient(135deg,#c8b7ff,#ffbdd6 52%,#bceee1);background-size:180% 180%;animation:logo-shimmer 8s ease-in-out infinite;box-shadow:0 0 25px #c7adff46}
+.brand-mark svg{filter:drop-shadow(0 1px 2px #4e3a65)}
+.main-panel{background:radial-gradient(ellipse at 18% 19%,#705c8c42 0%,transparent 34%),radial-gradient(ellipse at 83% 67%,#744d7140 0%,transparent 34%),radial-gradient(ellipse at 55% 0%,#35324a 0%,#0b0b10 57%)}
+.ambient-field{position:absolute;z-index:0;inset:65px 0 0;overflow:hidden;pointer-events:none}
+.topbar,.chat-area,.composer-wrap{position:relative;z-index:1}
+.ambient-orb{position:absolute;display:block;width:230px;height:230px;border-radius:50%;filter:blur(58px);opacity:.2;animation:orb-drift 17s ease-in-out infinite alternate}
+.orb-lilac{top:8%;left:7%;background:#c9adff}
+.orb-peach{top:36%;right:5%;width:190px;height:190px;background:#ffb6d2;animation-delay:-6s}
+.orb-mint{bottom:4%;left:42%;width:200px;height:200px;background:#9be7d5;animation-delay:-11s}
+.ambient-spark{position:absolute;color:#e2caff;font-style:normal;text-shadow:0 0 16px #cfabff;animation:sparkle 4s ease-in-out infinite}
+.spark-one{top:13%;left:27%;font-size:18px}
+.spark-two{top:48%;right:19%;font-size:24px;animation-delay:-1.3s}
+.spark-three{bottom:17%;left:17%;font-size:13px;animation-delay:-2.7s}
+.welcome-orb{animation:welcome-float 5s ease-in-out infinite}
+.welcome-orb::after{content:"";position:absolute;inset:-8px;border:1px solid #d5b9ff30;border-radius:30px;transform:rotate(21deg);animation:orbit-turn 14s linear infinite}
+.suggestion{background:linear-gradient(125deg,#d9c8ff0a,#ffd4e40a,#c3f1e20a);backdrop-filter:blur(5px)}
+.message-content h3,.message-content h4,.message-content h5{font-family:'Space Grotesk',sans-serif;line-height:1.35;color:inherit;margin:1.15em 0 .45em}
+.message-content h3{font-size:16px}.message-content h4{font-size:14px}.message-content h5{font-size:13px}
+.message-content p{margin:0 0 .65em}.message-content p:last-child{margin-bottom:0}
+.message-content ul,.message-content ol{margin:.35em 0 .75em;padding-left:1.5em}
+.message-content li{padding-left:.2em;margin:.22em 0}
+.message-content strong{color:inherit;font-weight:700}
+.message-content code{font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;background:#b89aff19;border:1px solid #c9adff1c;border-radius:4px;padding:.12em .35em}
+.message-content pre{overflow:auto;white-space:pre-wrap;background:#09080d88;border:1px solid #ffffff12;border-radius:8px;padding:12px;margin:.7em 0}
+.message-content pre code{padding:0;border:0;background:transparent}
+.message-content blockquote{margin:.55em 0;padding:.1em 0 .1em 12px;border-left:2px solid #c8a9ff;color:#c5bdce}
+.message-content hr{border:0;border-top:1px solid #ffffff1a;margin:.8em 0}
+body[data-theme="light"] .main-panel{background:radial-gradient(ellipse at 15% 17%,#eadbff 0%,transparent 38%),radial-gradient(ellipse at 85% 72%,#ffe4ed 0%,transparent 36%),radial-gradient(ellipse at 55% 0%,#fff 0%,#f6f2fb 70%)}
+body[data-theme="light"] .ambient-orb{opacity:.34}
+body[data-theme="light"] .ambient-spark{color:#9872c4;text-shadow:0 0 14px #c59df2}
+body[data-theme="light"] .welcome-orb{border-color:#fff;background:radial-gradient(circle at 35% 30%,#f1e4ff,#fff 70%);box-shadow:0 0 70px #c5a1f64a,inset 0 0 26px #a86cff19}
+body[data-theme="light"] .welcome-orb span{color:#9e70d5}
+body[data-theme="light"] .welcome-orb::after{border-color:#a782c64a}
+body[data-theme="light"] .message-content pre{background:#eee9f4;border-color:#31273d1a}
+body[data-theme="light"] .message-content code{background:#eee3fb;border-color:#b99bd633}
+body[data-theme="light"] .message-content blockquote{color:#62596c}
+@keyframes logo-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes orb-drift{0%{transform:translate3d(-12px,-8px,0) scale(.92)}100%{transform:translate3d(24px,18px,0) scale(1.12)}}
+@keyframes sparkle{0%,100%{opacity:.28;transform:scale(.75) rotate(-12deg)}50%{opacity:.95;transform:scale(1.18) rotate(12deg)}}
+@keyframes welcome-float{0%,100%{translate:0 0;rotate:-7deg}50%{translate:0 -8px;rotate:-3deg}}
+@keyframes orbit-turn{to{transform:rotate(381deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media(max-width:700px){.ambient-orb{width:150px;height:150px;filter:blur(40px)}.orb-peach{width:130px;height:130px}.orb-mint{width:140px;height:140px}}

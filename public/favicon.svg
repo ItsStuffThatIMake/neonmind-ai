@@ -1,15 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9c76ff"/>
-      <stop offset="1" stop-color="#e27bd3"/>
+    <linearGradient id="pastel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8b7ff"/>
+      <stop offset=".52" stop-color="#ffbdd6"/>
+      <stop offset="1" stop-color="#bceee1"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#f8eaff"/>
     </linearGradient>
     <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="3" y="3" width="58" height="58" rx="19" fill="#17121f"/>
-  <path d="m31 10 5.2 15.8L52 32l-15.8 6.2L31 54l-5.2-15.8L10 32l15.8-6.2L31 10Z" fill="url(#neon)" filter="url(#glow)"/>
-  <path d="m48 9 2.2 6.8L57 18l-6.8 2.2L48 27l-2.2-6.8L39 18l6.8-2.2L48 9Z" fill="#fff" opacity=".92"/>
+  <rect x="3" y="3" width="58" height="58" rx="19" fill="url(#pastel)"/>
+  <rect x="7" y="7" width="50" height="50" rx="16" fill="#30263e"/>
+  <path d="M17 46V18l22 28V18" fill="none" stroke="url(#mark)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="m46 10 2.1 6.2L54 18l-5.9 2.1L46 26l-2.1-5.9L38 18l5.9-1.8L46 10Z" fill="#fff"/>
 </svg>

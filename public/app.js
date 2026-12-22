@@ -39,6 +39,7 @@ function scrollToBottom() {
 function setTheme(theme) {
   const selected = theme === 'light' ? 'light' : 'dark';
   document.body.dataset.theme = selected;
+  document.querySelector('meta[name="theme-color"]').content = selected === 'light' ? '#f6f2fb' : '#0b0b10';
   $('#theme-select').value = selected;
 }
 
@@ -49,6 +50,91 @@ function renderProfile() {
   $('#profile-email').textContent = currentUser?.email || '';
   $('#avatar-mini').textContent = initial;
   $('#profile-initial').textContent = initial;
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
+function formatInlineMarkdown(value) {
+  return escapeHtml(value)
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/__(.+?)__/g, '<strong>$1</strong>')
+    .replace(/~~(.+?)~~/g, '<del>$1</del>')
+    .replace(/(^|[\s([{])\*([^*\n]+)\*(?=$|[\s)\].,!?:;])/g, '$1<em>$2</em>');
+}
+
+function renderMarkdown(markdown) {
+  const lines = markdown.split('\n');
+  const html = [];
+  let listType = null;
+  let inCodeBlock = false;
+  let codeLines = [];
+  const closeList = () => {
+    if (listType) html.push(`</${listType}>`);
+    listType = null;
+  };
+
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      if (inCodeBlock) {
+        html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+        codeLines = [];
+        inCodeBlock = false;
+      } else {
+        closeList();
+        inCodeBlock = true;
+      }
+      continue;
+    }
+    if (inCodeBlock) {
+      codeLines.push(line);
+      continue;
+    }
+    if (!line.trim()) {
+      closeList();
+      continue;
+    }
+
+    const heading = line.match(/^(#{1,6})\s+(.+)$/);
+    if (heading) {
+      closeList();
+      const level = Math.min(heading[1].length + 2, 5);
+      html.push(`<h${level}>${formatInlineMarkdown(heading[2])}</h${level}>`);
+      continue;
+    }
+    const unordered = line.match(/^\s*[-*+]\s+(.+)$/);
+    const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (unordered || ordered) {
+      const nextType = unordered ? 'ul' : 'ol';
+      if (listType !== nextType) {
+        closeList();
+        listType = nextType;
+        html.push(`<${listType}>`);
+      }
+      html.push(`<li>${formatInlineMarkdown((unordered || ordered)[1])}</li>`);
+      continue;
+    }
+    closeList();
+    if (/^\s*>\s?/.test(line)) {
+      html.push(`<blockquote>${formatInlineMarkdown(line.replace(/^\s*>\s?/, ''))}</blockquote>`);
+    } else if (/^\s*(---+|\*\*\*+)\s*$/.test(line)) {
+      html.push('<hr>');
+    } else {
+      html.push(`<p>${formatInlineMarkdown(line)}</p>`);
+    }
+  }
+
+  if (inCodeBlock) html.push(`<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+  closeList();
+  return html.join('');
 }
 
 function renderHistory() {
@@ -76,6 +162,8 @@ function addMessage(role, content, options = {}) {
     dots.className = 'typing-dots';
     dots.innerHTML = '<i></i><i></i><i></i>';
     text.append(dots);
+  } else if (role === 'assistant' && !options.error) {
+    text.innerHTML = renderMarkdown(content);
   } else {
     text.textContent = content;
   }

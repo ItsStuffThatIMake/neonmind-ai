@@ -110,7 +110,6 @@ async function sendMessage(rawText) {
   chat.messages.push({ role: 'user', content });
   saveChats();
   renderChat(chat);
-  addMessage('user', content);
   const typing = addMessage('assistant', '', { typing: true });
   promptInput.value = '';
   promptInput.style.height = 'auto';

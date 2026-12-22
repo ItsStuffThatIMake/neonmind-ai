@@ -109,3 +109,23 @@ body[data-theme="light"] .credits-back{background:#fff;color:#493b58;border-colo
 @media(max-width:700px){.profile-page-scroll{padding:29px 20px 22px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement-card{min-height:135px}.profile-hero-orbit{right:4%;opacity:.6}.credits-page{padding:32px 22px 20px}.credits-constellation i{left:5%}.credits-constellation b{right:5%}.mode-control select{font-size:11px;max-width:142px}.style-option{font-size:10px;padding:7px 8px}}
 @media(max-width:390px){.profile-page-scroll{padding:25px 14px 18px}.achievement-grid{gap:7px}.achievement-card{padding:10px}.profile-stats{gap:6px}.profile-stat strong{font-size:20px}.mode-control>span{display:none}.mode-control select{max-width:128px;padding:7px 6px}.style-option{padding:7px 6px}.model-caption{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.profile-hero-orbit,.profile-stat::after,.achievement-card.unlocked::after,.credit-glow,.credits-constellation>*{animation:none}}
+.route-shell{position:fixed;z-index:6;inset:0;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 16px 42px;background:radial-gradient(ellipse at 50% 0%,#1d1728,#0b0b10 65%);scrollbar-color:#78638f transparent;scrollbar-width:thin}
+.route-shell[hidden]{display:none}
+body[data-page="profile"] .app-shell,body[data-page="achievements"] .app-shell,body[data-page="credits"] .app-shell{display:none}
+body[data-page="credits"] .auth-gate{display:none}
+.profile-route-card,.achievements-route-card{width:min(900px,100%);max-height:none;overflow:visible;padding:0}
+.profile-page-scroll{max-height:none;overflow:visible}
+.page-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 25px;padding:8px 11px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff07;color:#d9c9ed;font-size:11px;text-decoration:none;transition:background .18s,border-color .18s}
+.page-back:hover{border-color:#d6b7ff66;background:#c9adff12}
+.achievements-launch{text-decoration:none}
+.credits-route-shell{padding-top:clamp(20px,5vh,50px)}
+.credits-page{max-height:none;overflow:visible;margin:auto}
+.credits-back{display:inline-flex;text-decoration:none}
+.sidebar-page-link{display:flex;align-items:center;gap:10px;margin:17px 3px 14px;padding:10px;border:1px solid #d5b9ff20;border-radius:8px;background:linear-gradient(100deg,#c7a8ff0b,#f2c5e40a,#b4edde08);color:#cdb9e4;font-size:11px;text-decoration:none;transition:background .2s,border-color .2s}
+.sidebar-page-link span{color:#e1c8ff;font-size:15px}
+.sidebar-page-link:hover{border-color:#d5b9ff55;background:#c7a8ff15}
+.profile-button{color:inherit;text-decoration:none;cursor:pointer}
+.toast{z-index:30}
+body[data-theme="light"] .route-shell{background:radial-gradient(ellipse at 50% 0%,#f0e9fa,#f7f4fa 65%)}
+body[data-theme="light"] .page-back{border-color:#49395822;background:#ffffffad;color:#5a476d}
+body[data-theme="light"] .sidebar-page-link{border-color:#9c7bbc38;background:linear-gradient(100deg,#eee4ff,#fff0f5,#e8f8f2);color:#59456e}

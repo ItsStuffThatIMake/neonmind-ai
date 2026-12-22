@@ -10,11 +10,13 @@ const authForm = $('#auth-form');
 const authMessage = $('#auth-message');
 const authName = $('#auth-name');
 const modeSelect = $('#mode-select');
+const currentPage = ({ '/credits': 'credits', '/profile': 'profile', '/achievements': 'achievements' })[window.location.pathname.replace(/\/+$/, '') || '/'] || 'chat';
 let supabaseClient;
 let session = null;
 let currentUser = null;
 let profile = null;
 let loadedUserId = null;
+let totalChatCount = 0;
 let chats = [];
 let activeChatId = null;
 let selectedStyle = 'balanced';
@@ -40,7 +42,41 @@ const ACHIEVEMENTS = [
   { id: 'light-theme', icon: '☀', title: 'Chasing Daylight', description: 'Make your profile glow in light mode.', goal: 1, progress: (stats) => Number(stats.theme === 'light'), unit: 'theme' },
   { id: 'profile-name', icon: '♡', title: 'Name in Lights', description: 'Give your profile a display name.', goal: 1, progress: (stats) => Number(stats.hasName), unit: 'profile' },
   { id: 'deep-dive', icon: '◎', title: 'Deep Diver', description: 'Ask ten questions in one conversation.', goal: 10, progress: (stats) => stats.longestChat, unit: 'questions' },
-  { id: 'many-modes', icon: '♧', title: 'Curiosity Without Borders', description: 'Try three different conversation modes.', goal: 3, progress: (stats) => stats.modes.size, unit: 'modes' }
+  { id: 'many-modes', icon: '♧', title: 'Curiosity Without Borders', description: 'Try three different conversation modes.', goal: 3, progress: (stats) => stats.modes.size, unit: 'modes' },
+  { id: 'ten-chats', icon: '✹', title: 'Star Mapper', description: 'Start ten conversations.', goal: 10, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'fifty-chats', icon: '☄', title: 'Galaxy Builder', description: 'Start fifty conversations.', goal: 50, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'hundred-chats', icon: '✦', title: 'Cosmic Regular', description: 'Start one hundred conversations.', goal: 100, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'quarter-century-chats', icon: '◉', title: 'Milky Way Maker', description: 'Start 250 conversations.', goal: 250, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'twenty-five-questions', icon: '？', title: 'Question Comet', description: 'Ask 25 questions.', goal: 25, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'two-fifty-questions', icon: '✧', title: 'Wonder Orbit', description: 'Ask 250 questions.', goal: 250, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'five-hundred-questions', icon: '✺', title: 'Curiosity Engine', description: 'Ask 500 questions.', goal: 500, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'thousand-questions', icon: '☼', title: 'Mind in Motion', description: 'Ask 1,000 questions.', goal: 1000, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'two-thousand-questions', icon: '✹', title: 'Infinite Inquiry', description: 'Ask 2,500 questions.', goal: 2500, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'five-in-one-chat', icon: '◎', title: 'Conversation Keeper', description: 'Ask five questions in one chat.', goal: 5, progress: (stats) => stats.longestChat, unit: 'questions' },
+  { id: 'twenty-in-one-chat', icon: '◌', title: 'Rabbit Hole', description: 'Ask twenty questions in one chat.', goal: 20, progress: (stats) => stats.longestChat, unit: 'questions' },
+  { id: 'three-deep-chats', icon: '♧', title: 'Deep Thinker', description: 'Have three chats with at least five questions each.', goal: 3, progress: (stats) => stats.deepChats, unit: 'chats' },
+  { id: 'hundred-words', icon: '✎', title: 'Little Essay', description: 'Write 100 words in your questions.', goal: 100, progress: (stats) => stats.wordsAsked, unit: 'words' },
+  { id: 'thousand-words', icon: '❝', title: 'Story Starter', description: 'Write 1,000 words in your questions.', goal: 1000, progress: (stats) => stats.wordsAsked, unit: 'words' },
+  { id: 'ten-thousand-words', icon: '✧', title: 'Idea Novelist', description: 'Write 10,000 words in your questions.', goal: 10000, progress: (stats) => stats.wordsAsked, unit: 'words' },
+  { id: 'ten-question-marks', icon: '？', title: 'Ask Away', description: 'Ask ten questions with a question mark.', goal: 10, progress: (stats) => stats.questionMarks, unit: 'questions' },
+  { id: 'hundred-question-marks', icon: '？', title: 'Question Mark Collector', description: 'Ask 100 questions with a question mark.', goal: 100, progress: (stats) => stats.questionMarks, unit: 'questions' },
+  { id: 'ten-replies', icon: '✦', title: 'Good Conversation', description: 'Receive ten AI replies.', goal: 10, progress: (stats) => stats.replies, unit: 'replies' },
+  { id: 'hundred-replies', icon: '✧', title: 'Trusted Sidekick', description: 'Receive 100 AI replies.', goal: 100, progress: (stats) => stats.replies, unit: 'replies' },
+  { id: 'five-hundred-replies', icon: '✺', title: 'Bright Exchange', description: 'Receive 500 AI replies.', goal: 500, progress: (stats) => stats.replies, unit: 'replies' },
+  { id: 'five-replied-chats', icon: '◉', title: 'Ideas in Orbit', description: 'Have replies in five different chats.', goal: 5, progress: (stats) => stats.repliedChats, unit: 'chats' },
+  { id: 'twenty-five-replied-chats', icon: '☄', title: 'Many Worlds', description: 'Have replies in 25 different chats.', goal: 25, progress: (stats) => stats.repliedChats, unit: 'chats' },
+  { id: 'first-search', icon: '⌕', title: 'Fact Finder', description: 'Get an answer with web sources.', goal: 1, progress: (stats) => stats.webSearches, unit: 'searches' },
+  { id: 'ten-searches', icon: '⌕', title: 'Source Seeker', description: 'Get ten answers with web sources.', goal: 10, progress: (stats) => stats.webSearches, unit: 'searches' },
+  { id: 'fifty-searches', icon: '⌕', title: 'Knowledge Navigator', description: 'Get 50 answers with web sources.', goal: 50, progress: (stats) => stats.webSearches, unit: 'searches' },
+  { id: 'twenty-five-sources', icon: '✧', title: 'Research Trail', description: 'Collect 25 source links in your chats.', goal: 25, progress: (stats) => stats.sourceLinks, unit: 'sources' },
+  { id: 'hundred-sources', icon: '✧', title: 'Citation Constellation', description: 'Collect 100 source links in your chats.', goal: 100, progress: (stats) => stats.sourceLinks, unit: 'sources' },
+  { id: 'first-coding-chat', icon: '⌘', title: 'Terminal Tourist', description: 'Start a chat in Coding mode.', goal: 1, progress: (stats) => stats.codingQuestions, unit: 'questions' },
+  { id: 'ten-coding-questions', icon: '⌘', title: 'Logic Launcher', description: 'Ask ten questions in Coding mode.', goal: 10, progress: (stats) => stats.codingQuestions, unit: 'questions' },
+  { id: 'ten-code-replies', icon: '⌘', title: 'Snippet Seeker', description: 'Get ten replies containing code.', goal: 10, progress: (stats) => stats.codeReplies, unit: 'replies' },
+  { id: 'first-school-chat', icon: '▤', title: 'Notebook Ready', description: 'Start a chat in Schoolwork mode.', goal: 1, progress: (stats) => stats.schoolQuestions, unit: 'questions' },
+  { id: 'ten-school-questions', icon: '✎', title: 'Study Streak', description: 'Ask ten questions in Schoolwork mode.', goal: 10, progress: (stats) => stats.schoolQuestions, unit: 'questions' },
+  { id: 'first-writing-chat', icon: '❝', title: 'Blank Page Braver', description: 'Start a chat in Writing mode.', goal: 1, progress: (stats) => stats.writingQuestions, unit: 'questions' },
+  { id: 'first-work-chat', icon: '▧', title: 'Plan in Motion', description: 'Start a chat in Work mode.', goal: 1, progress: (stats) => stats.workQuestions, unit: 'questions' }
 ];
 
 function showToast(message) {
@@ -72,6 +108,7 @@ function renderProfile() {
   $('#profile-initial').textContent = initial;
   $('#profile-title').textContent = name;
   $('#profile-page-email').textContent = currentUser?.email || 'Your settings sync across devices.';
+  $('#profile-name-input').value = profile?.display_name || currentUser?.email?.split('@')[0] || '';
 }
 
 function summarizePrompt(prompt) {
@@ -94,12 +131,28 @@ function summarizePrompt(prompt) {
 
 function getAchievementStats() {
   const userMessages = chats.flatMap((chat) => chat.messages.filter((message) => message.role === 'user'));
+  const assistantMessages = chats.flatMap((chat) => chat.messages.filter((message) => message.role === 'assistant'));
+  const questionsForMode = (mode) => chats
+    .filter((chat) => (chat.mode || 'general') === mode)
+    .reduce((count, chat) => count + chat.messages.filter((message) => message.role === 'user').length, 0);
   const modes = new Set(chats.map((chat) => chat.mode || 'general'));
   return {
-    chats: chats.length,
+    chats: totalChatCount,
     questions: userMessages.length,
     modes,
     longestChat: Math.max(0, ...chats.map((chat) => chat.messages.filter((message) => message.role === 'user').length)),
+    deepChats: chats.filter((chat) => chat.messages.filter((message) => message.role === 'user').length >= 5).length,
+    wordsAsked: userMessages.reduce((count, message) => count + (message.content.match(/\b[\p{L}\p{N}'’-]+\b/gu) || []).length, 0),
+    questionMarks: userMessages.filter((message) => message.content.includes('?')).length,
+    replies: assistantMessages.length,
+    repliedChats: new Set(chats.filter((chat) => chat.messages.some((message) => message.role === 'assistant')).map((chat) => chat.id)).size,
+    webSearches: assistantMessages.filter((message) => Array.isArray(message.sources) && message.sources.length).length,
+    sourceLinks: assistantMessages.reduce((count, message) => count + (Array.isArray(message.sources) ? message.sources.length : 0), 0),
+    codeReplies: assistantMessages.filter((message) => /```|<\/?[a-z][^>]*>|(?:const|let|function|return)\s+\w+/i.test(message.content)).length,
+    codingQuestions: questionsForMode('coding'),
+    schoolQuestions: questionsForMode('school'),
+    writingQuestions: questionsForMode('writing'),
+    workQuestions: questionsForMode('work'),
     theme: profile?.theme || 'dark',
     hasName: Boolean(profile?.display_name?.trim())
   };
@@ -134,6 +187,13 @@ function renderAchievements() {
     grid.append(card);
   }
   $('#achievement-count').textContent = `${unlocked} / ${ACHIEVEMENTS.length} unlocked`;
+  $('#achievement-stat-chats').textContent = stats.chats;
+  $('#achievement-stat-questions').textContent = stats.questions;
+  $('#achievement-stat-unlocked').textContent = unlocked;
+}
+
+function renderProfileStats() {
+  const stats = getAchievementStats();
   $('#stat-chats').textContent = stats.chats;
   $('#stat-questions').textContent = stats.questions;
   $('#stat-modes').textContent = stats.modes.size;
@@ -277,6 +337,12 @@ function addMessage(role, content, options = {}) {
     }
     if (sourceList.querySelector('a')) text.append(sourceList);
   }
+  if (role === 'assistant' && options.searchWarning) {
+    const warning = document.createElement('p');
+    warning.className = 'message-search-warning';
+    warning.textContent = options.searchWarning;
+    text.append(warning);
+  }
   row.append(avatar, text);
   messagesEl.append(row);
   scrollToBottom();
@@ -287,7 +353,7 @@ function renderChat(chat) {
   messagesEl.replaceChildren();
   if (chat) {
     for (const message of chat.messages) {
-      addMessage(message.role, message.content, { sources: message.sources });
+      addMessage(message.role, message.content, { sources: message.sources, searchWarning: message.searchWarning });
     }
     selectedMode = chat.mode || 'general';
   }
@@ -330,6 +396,7 @@ function ensureChat(firstMessage) {
     messages: []
   };
   chats.unshift(chat);
+  totalChatCount += 1;
   activeChatId = chat.id;
   return chat;
 }
@@ -365,12 +432,13 @@ async function loadProfile() {
 }
 
 async function loadChats() {
-  const { data, error } = await supabaseClient
+  const { data, error, count } = await supabaseClient
     .from('chats')
-    .select('id, title, mode, messages, updated_at')
+    .select('id, title, mode, messages, updated_at', { count: 'exact' })
     .order('updated_at', { ascending: false })
     .limit(100);
   if (error) throw error;
+  totalChatCount = count ?? (data?.length || 0);
   const titleUpdates = [];
   chats = (data || []).map((chat) => {
     const messages = Array.isArray(chat.messages) ? chat.messages : [];
@@ -408,13 +476,15 @@ async function activateSession(nextSession) {
   session = nextSession;
   currentUser = nextSession.user;
   authGate.hidden = true;
-  $('#profile-button').disabled = false;
+  $('#profile-button').setAttribute('aria-disabled', 'false');
   updateSendButton();
   if (loadedUserId === currentUser.id) return;
   loadedUserId = currentUser.id;
   try {
     await loadProfile();
     await loadChats();
+    renderProfileStats();
+    renderAchievements();
   } catch (error) {
     loadedUserId = null;
     showToast(`Could not load your cloud data: ${error.message}`);
@@ -426,12 +496,15 @@ function clearSession() {
   currentUser = null;
   profile = null;
   loadedUserId = null;
+  totalChatCount = 0;
   chats = [];
   activeChatId = null;
   authGate.hidden = false;
-  $('#profile-button').disabled = true;
+  $('#profile-button').setAttribute('aria-disabled', 'true');
   renderProfile();
   renderChat(null);
+  renderProfileStats();
+  renderAchievements();
   updateSendButton();
 }
 
@@ -455,6 +528,8 @@ async function sendMessage(rawText) {
   const chat = ensureChat(content);
   chat.mode = selectedMode;
   chat.messages.push({ role: 'user', content });
+  renderAchievements();
+  renderProfileStats();
   renderChat(chat);
   const typing = addMessage('assistant', '', { typing: true });
   promptInput.value = '';
@@ -480,8 +555,11 @@ async function sendMessage(rawText) {
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
     typing.remove();
     const sources = Array.isArray(data.sources) ? data.sources : [];
-    chat.messages.push({ role: 'assistant', content: data.reply, sources });
-    addMessage('assistant', data.reply, { sources });
+    const searchWarning = typeof data.searchWarning === 'string' ? data.searchWarning : null;
+    chat.messages.push({ role: 'assistant', content: data.reply, sources, searchWarning });
+    renderAchievements();
+    renderProfileStats();
+    addMessage('assistant', data.reply, { sources, searchWarning });
     renderHistory();
     try {
       await saveChat(chat);
@@ -562,29 +640,6 @@ authForm.addEventListener('submit', async (event) => {
 });
 
 $('#auth-switch').addEventListener('click', () => setAuthMode(authMode === 'signin' ? 'signup' : 'signin'));
-$('#profile-button').addEventListener('click', () => {
-  if (!currentUser) return;
-  $('#profile-name-input').value = profile?.display_name || '';
-  $('#theme-select').value = profile?.theme || 'dark';
-  renderAchievements();
-  $('#profile-modal').hidden = false;
-});
-$('#profile-close').addEventListener('click', () => { $('#profile-modal').hidden = true; });
-$('#open-credits').addEventListener('click', () => {
-  $('#profile-modal').hidden = true;
-  $('#credits-modal').hidden = false;
-});
-$('#credits-close').addEventListener('click', () => { $('#credits-modal').hidden = true; });
-$('#credits-back').addEventListener('click', () => {
-  $('#credits-modal').hidden = true;
-  $('#profile-modal').hidden = false;
-});
-$('#credits-modal').addEventListener('click', (event) => {
-  if (event.target === $('#credits-modal')) $('#credits-modal').hidden = true;
-});
-$('#profile-modal').addEventListener('click', (event) => {
-  if (event.target === $('#profile-modal')) $('#profile-modal').hidden = true;
-});
 $('#profile-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const displayName = $('#profile-name-input').value.trim();
@@ -606,8 +661,11 @@ $('#profile-form').addEventListener('submit', async (event) => {
     profile = { display_name: displayName, theme };
     setTheme(theme);
     renderProfile();
-    $('#profile-modal').hidden = true;
-    showToast('Profile saved to your account.');
+    renderAchievements();
+    let metadataMessage = '';
+    const { error: metadataError } = await supabaseClient.auth.updateUser({ data: { display_name: displayName } });
+    if (metadataError) metadataMessage = ` Username is saved, but account details could not sync: ${metadataError.message}`;
+    showToast(`Profile saved to your account.${metadataMessage}`);
   } catch (error) {
     showToast(`Could not save your profile: ${error.message}`);
   } finally {
@@ -617,7 +675,6 @@ $('#profile-form').addEventListener('submit', async (event) => {
 $('#sign-out').addEventListener('click', async () => {
   const { error } = await supabaseClient.auth.signOut();
   if (error) showToast(`Could not sign out: ${error.message}`);
-  else $('#profile-modal').hidden = true;
 });
 
 form.addEventListener('submit', (event) => {
@@ -654,6 +711,8 @@ modeSelect.addEventListener('change', async () => {
   try {
     await saveChat(chat);
     showToast('Chat mode saved.');
+    renderAchievements();
+    renderProfileStats();
   } catch (error) {
     showToast(`Could not save chat mode: ${error.message}`);
   }
@@ -675,13 +734,16 @@ document.addEventListener('keydown', (event) => {
   }
   if (event.key === 'Escape') {
     $('#sidebar').classList.remove('open');
-    $('#profile-modal').hidden = true;
-    $('#credits-modal').hidden = true;
   }
 });
 
+document.body.dataset.page = currentPage;
+$('#profile-page').hidden = currentPage !== 'profile';
+$('#achievements-page').hidden = currentPage !== 'achievements';
+$('#credits-page').hidden = currentPage !== 'credits';
 setAuthMode('signin');
 setTheme('dark');
 renderProfile();
 updateSendButton();
-startApp();
+if (currentPage === 'credits') authGate.hidden = true;
+else startApp();

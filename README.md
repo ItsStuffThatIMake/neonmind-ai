@@ -33,7 +33,8 @@ Deploy this repository as a Node web service on a host such as Render. Set the s
 
 - Email sign-up/sign-in and profile editing
 - Cloud-persisted profiles and chats with per-user row-level security
-- Profile activity, 16 unlockable achievements, and an animated credits page
+- Editable usernames, a dedicated profile page, and 50 unlockable achievements on their own page
+- A dedicated credits page with a back-to-chat link
 - Conversation modes: General, Schoolwork, Work, Writing, and Coding
 - User-selectable dark and light themes, saved to the profile
 - Optional automatic web search for factual questions, with source links attached to replies. Only the latest question is sent to DuckDuckGo; switch Web search off in the composer to disable it.

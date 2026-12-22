@@ -28,13 +28,14 @@
       <button class="new-chat" id="new-chat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
       <div class="side-label">YOUR SPACE</div>
       <div class="history-list" id="history-list"></div>
+      <a class="sidebar-page-link" href="/credits"><span>✧</span> Credits &amp; about</a>
       <div class="sidebar-bottom">
         <div class="model-card"><span class="status-dot"></span><div><strong>Your AI space</strong><small>Made for curious minds</small></div><span class="bolt">✦</span></div>
-        <button class="profile profile-button" id="profile-button" disabled>
+        <a class="profile profile-button" id="profile-button" href="/profile" aria-disabled="true">
           <span class="avatar-mini" id="avatar-mini">N</span>
           <span class="profile-copy"><strong id="profile-name">Your profile</strong><small id="profile-email">Sign in to sync</small></span>
           <span class="dots">···</span>
-        </button>
+        </a>
       </div>
     </aside>
 
@@ -111,10 +112,10 @@
     </div>
   </section>
 
-  <div class="modal-backdrop profile-backdrop" id="profile-modal" hidden>
-    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
-      <button class="modal-close" id="profile-close" type="button" aria-label="Close profile">×</button>
+  <main class="route-shell" id="profile-page" hidden>
+    <section class="profile-modal profile-route-card" aria-labelledby="profile-title">
       <div class="profile-page-scroll">
+        <a class="page-back" href="/">← Back to your AI space</a>
         <div class="profile-hero">
           <div class="profile-hero-orbit" aria-hidden="true"><i></i><b></b></div>
           <span class="avatar-large" id="profile-initial">N</span>
@@ -125,25 +126,41 @@
           <div class="profile-stat"><strong id="stat-questions">0</strong><span>QUESTIONS</span></div>
           <div class="profile-stat"><strong id="stat-modes">0</strong><span>MODES TRIED</span></div>
         </div>
-        <section class="profile-section">
-          <div class="section-heading"><div><span class="profile-kicker">LITTLE WINS, BIG IDEAS</span><h3>Your achievements</h3></div><span class="achievement-count" id="achievement-count">0 / 0</span></div>
-          <div class="achievement-grid" id="achievement-grid"></div>
-        </section>
         <section class="profile-section profile-settings-section">
           <div class="section-heading"><div><span class="profile-kicker">MAKE IT YOURS</span><h3>Profile settings</h3></div></div>
           <form id="profile-form">
-            <label>Display name<input id="profile-name-input" type="text" maxlength="60" required autocomplete="name"></label>
+            <label>Username<input id="profile-name-input" type="text" maxlength="60" required autocomplete="nickname"></label>
             <label>Appearance<select id="theme-select"><option value="dark">Dark mode</option><option value="light">Light mode</option></select></label>
-            <div class="modal-actions"><button class="sign-out" id="sign-out" type="button">Sign out</button><button class="auth-submit save-profile" id="save-profile" type="submit">Save profile</button></div>
+            <div class="modal-actions"><button class="sign-out" id="sign-out" type="button">Sign out</button><button class="auth-submit save-profile" id="save-profile" type="submit">Save changes</button></div>
           </form>
         </section>
-        <button class="credits-launch" id="open-credits" type="button"><span>✦</span><span><strong>Credits & about</strong><small>Meet the magic behind NeonMind</small></span><b>↗</b></button>
+        <a class="credits-launch achievements-launch" href="/achievements"><span>✧</span><span><strong>Your achievements</strong><small>See what you’ve unlocked and what’s next</small></span><b>↗</b></a>
       </div>
     </section>
-  </div>
-  <div class="modal-backdrop credits-backdrop" id="credits-modal" hidden>
-    <section class="credits-page" role="dialog" aria-modal="true" aria-labelledby="credits-title">
-      <button class="modal-close" id="credits-close" type="button" aria-label="Close credits">×</button>
+  </main>
+  <main class="route-shell" id="achievements-page" hidden>
+    <section class="profile-modal achievements-route-card" aria-labelledby="achievements-title">
+      <div class="profile-page-scroll">
+        <a class="page-back" href="/profile">← Back to your profile</a>
+        <div class="profile-hero">
+          <div class="profile-hero-orbit" aria-hidden="true"><i></i><b></b></div>
+          <span class="avatar-large">✧</span>
+          <div><div class="profile-kicker">LITTLE WINS, BIG IDEAS</div><h2 id="achievements-title">Your achievements</h2><p>Every question is another little spark.</p></div>
+        </div>
+        <div class="profile-stats" aria-label="Your activity">
+          <div class="profile-stat"><strong id="achievement-stat-chats">0</strong><span>CHATS</span></div>
+          <div class="profile-stat"><strong id="achievement-stat-questions">0</strong><span>QUESTIONS</span></div>
+          <div class="profile-stat"><strong id="achievement-stat-unlocked">0</strong><span>UNLOCKED</span></div>
+        </div>
+        <section class="profile-section">
+          <div class="section-heading"><div><span class="profile-kicker">YOUR CURIOSITY, CELEBRATED</span><h3>Milestones</h3></div><span class="achievement-count" id="achievement-count">0 / 0 unlocked</span></div>
+          <div class="achievement-grid" id="achievement-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <main class="route-shell credits-route-shell" id="credits-page" hidden>
+    <section class="credits-page" aria-labelledby="credits-title">
       <div class="credits-constellation" aria-hidden="true"><i>✦</i><b>✧</b><span>✦</span></div>
       <div class="credits-logo"><img class="brand-image brand-image-dark" src="/brand-dark.png" alt="NeonMind"><img class="brand-image brand-image-light" src="/brand-light.png" alt="" aria-hidden="true"></div>
       <div class="profile-kicker">A LITTLE THANKS TO THE UNIVERSE</div>
@@ -155,10 +172,10 @@
         <article class="credit-card"><span class="credit-icon credit-cloud">◌</span><div><span class="profile-kicker">YOUR DIGITAL HOME</span><h3>Accounts by Supabase</h3><p>Authentication and private cloud storage keep your profile and chats in sync.</p><a href="https://supabase.com/" target="_blank" rel="noreferrer">Discover Supabase <span>↗</span></a></div><i class="credit-glow"></i></article>
         <article class="credit-card"><span class="credit-icon credit-spark">✧</span><div><span class="profile-kicker">BUILT WITH CURIOSITY</span><h3>NeonMind, by ItsStuffThatIMake</h3><p>See how the project is made, explore its code, or follow what comes next.</p><a href="https://github.com/ItsStuffThatIMake/neonmind-ai" target="_blank" rel="noreferrer">Visit the GitHub project <span>↗</span></a></div><i class="credit-glow"></i></article>
       </div>
-      <button class="credits-back" id="credits-back" type="button">← Back to your profile</button>
+      <a class="credits-back" href="/">← Back to your AI space</a>
       <div class="credits-stardust" aria-hidden="true">✦　·　✧　·　✦</div>
     </section>
-  </div>
+  </main>
   <div class="toast" id="toast" role="status"></div>
 </body>
 </html>

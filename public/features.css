@@ -1,9 +1,9 @@
 [hidden]{display:none!important}
 .profile-button{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
-.profile-button:disabled{opacity:.55;cursor:default}
+.profile-button:disabled,.profile-button[aria-disabled="true"]{opacity:.55;cursor:default}
 .profile-copy{min-width:0;flex:1}
 .profile-copy strong,.profile-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.profile-button:not(:disabled):hover .profile-copy strong{color:#d8baff}
+.profile-button:not(:disabled):not([aria-disabled="true"]):hover .profile-copy strong{color:#d8baff}
 .mode-control{display:flex;align-items:center;gap:7px}
 .mode-control>span{font-size:8px;letter-spacing:1.1px;color:#777381;font-weight:700}
 .mode-control select,.profile-modal select,.profile-modal input,.auth-card input{font:inherit}

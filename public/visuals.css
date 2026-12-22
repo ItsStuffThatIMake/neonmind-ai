@@ -20,7 +20,7 @@ body[data-theme="light"] .brand-image-light{display:block}
 .welcome-orb{animation:welcome-float 5s ease-in-out infinite}
 .welcome-orb::after{content:"";position:absolute;inset:-8px;border:1px solid #d5b9ff30;border-radius:30px;transform:rotate(21deg);animation:orbit-turn 14s linear infinite}
 .suggestion{background:linear-gradient(125deg,#d9c8ff0a,#ffd4e40a,#c3f1e20a);backdrop-filter:blur(5px)}
-.message-content h3,.message-content h4,.message-content h5{font-family:'Space Grotesk',sans-serif;line-height:1.35;color:inherit;margin:1.15em 0 .45em}
+.message-content h3,.message-content h4,.message-content h5{font-family:'Outfit',sans-serif;line-height:1.35;color:inherit;margin:1.15em 0 .45em}
 .message-content h3{font-size:16px}.message-content h4{font-size:14px}.message-content h5{font-size:13px}
 .message-content p{margin:0 0 .65em}.message-content p:last-child{margin-bottom:0}
 .message-content ul,.message-content ol{margin:.35em 0 .75em;padding-left:1.5em}

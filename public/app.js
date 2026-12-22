@@ -19,6 +19,7 @@ let chats = [];
 let activeChatId = null;
 let selectedStyle = 'balanced';
 let selectedMode = 'general';
+let webSearchEnabled = true;
 let authMode = 'signin';
 let busy = false;
 let toastTimer;
@@ -253,6 +254,29 @@ function addMessage(role, content, options = {}) {
   } else {
     text.textContent = content;
   }
+  if (role === 'assistant' && Array.isArray(options.sources) && options.sources.length) {
+    const sourceList = document.createElement('div');
+    sourceList.className = 'message-sources';
+    const sourceHeading = document.createElement('strong');
+    sourceHeading.textContent = 'Sources';
+    sourceList.append(sourceHeading);
+    for (const source of options.sources) {
+      try {
+        const url = new URL(source.url);
+        if (url.protocol !== 'https:') continue;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = source.title || url.hostname;
+        link.title = url.hostname;
+        sourceList.append(link);
+      } catch {
+        continue;
+      }
+    }
+    if (sourceList.querySelector('a')) text.append(sourceList);
+  }
   row.append(avatar, text);
   messagesEl.append(row);
   scrollToBottom();
@@ -262,7 +286,9 @@ function addMessage(role, content, options = {}) {
 function renderChat(chat) {
   messagesEl.replaceChildren();
   if (chat) {
-    for (const message of chat.messages) addMessage(message.role, message.content);
+    for (const message of chat.messages) {
+      addMessage(message.role, message.content, { sources: message.sources });
+    }
     selectedMode = chat.mode || 'general';
   }
   modeSelect.value = selectedMode;
@@ -446,14 +472,16 @@ async function sendMessage(rawText) {
       body: JSON.stringify({
         messages: chat.messages.slice(-30),
         style: selectedStyle,
-        mode: chat.mode
+        mode: chat.mode,
+        webSearch: webSearchEnabled ? 'auto' : 'off'
       })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
     typing.remove();
-    chat.messages.push({ role: 'assistant', content: data.reply });
-    addMessage('assistant', data.reply);
+    const sources = Array.isArray(data.sources) ? data.sources : [];
+    chat.messages.push({ role: 'assistant', content: data.reply, sources });
+    addMessage('assistant', data.reply, { sources });
     renderHistory();
     try {
       await saveChat(chat);
@@ -629,6 +657,16 @@ modeSelect.addEventListener('change', async () => {
   } catch (error) {
     showToast(`Could not save chat mode: ${error.message}`);
   }
+});
+$('#web-search-toggle').addEventListener('click', () => {
+  webSearchEnabled = !webSearchEnabled;
+  const toggle = $('#web-search-toggle');
+  toggle.classList.toggle('active', webSearchEnabled);
+  toggle.setAttribute('aria-pressed', String(webSearchEnabled));
+  $('#web-search-state').textContent = webSearchEnabled ? 'On' : 'Off';
+  toggle.title = webSearchEnabled
+    ? 'Automatically search the web for factual questions'
+    : 'Web search is off; answers may not be up to date';
 });
 document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {

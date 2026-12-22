@@ -12,7 +12,7 @@
 .profile-hero::before{content:"";position:absolute;inset:-34px -38px 0;background:radial-gradient(ellipse at 18% 0%,#d1b3ff30,transparent 55%),radial-gradient(ellipse at 82% 20%,#ffc4df1f,transparent 54%);pointer-events:none}
 .profile-hero>*{position:relative;z-index:1}
 .profile-hero .avatar-large{width:63px;height:63px;border:1px solid #ffffff24;border-radius:20px;font-size:23px;box-shadow:0 8px 28px #bb91f830}
-.profile-hero h2{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0 3px;font:600 25px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.profile-hero h2{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0 3px;font:600 25px 'Outfit',sans-serif;letter-spacing:-.7px}
 .profile-hero p{margin:0;color:#97909f;font-size:11px}
 .profile-kicker{display:block;color:#b9a2d4;font-size:8px;font-weight:700;letter-spacing:1.55px}
 .profile-hero-orbit{position:absolute!important;right:9%;top:-19px;width:62px;height:62px;border:1px solid #d5b9ff25;border-radius:50%;animation:achievement-orbit 17s linear infinite}
@@ -23,11 +23,11 @@
 .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
 .profile-stat{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:1px solid #ffffff12;border-radius:12px;background:linear-gradient(130deg,#d2b7ff0c,#ffcadf08,#b4edde08);position:relative;overflow:hidden}
 .profile-stat::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff000000 40%,#ffffff08 50%,transparent 65%);transform:translateX(-100%);animation:stat-shimmer 7s ease-in-out infinite}
-.profile-stat strong{font:600 23px 'Space Grotesk',sans-serif;background:linear-gradient(100deg,#d3bbff,#ffc6df,#bceee1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.profile-stat strong{font:600 23px 'Outfit',sans-serif;background:linear-gradient(100deg,#d3bbff,#ffc6df,#bceee1);background-clip:text;-webkit-background-clip:text;color:transparent}
 .profile-stat span{font-size:8px;letter-spacing:1.6px;color:#97909f;font-weight:700}
 .profile-section{margin-top:24px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px}
-.section-heading h3{margin:4px 0 0;font:600 17px 'Space Grotesk',sans-serif}
+.section-heading h3{margin:4px 0 0;font:600 17px 'Outfit',sans-serif}
 .achievement-count{color:#aaa2b2;font-size:10px}
 .achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .achievement-card{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:13px;border:1px solid #ffffff11;border-radius:13px;background:linear-gradient(145deg,#ffffff06,#ffffff02);transition:transform .2s,border-color .2s,background .2s}
@@ -57,23 +57,24 @@
 .credits-launch>b{color:#d7b8fa;font-weight:400}
 .credits-backdrop{z-index:9;background:#08070cc9}
 .credits-page{position:relative;width:min(670px,calc(100vw - 32px));max-height:min(91dvh,850px);overflow:auto;padding:35px 48px 23px;border:1px solid #ffffff1a;border-radius:23px;background:radial-gradient(ellipse at 48% -4%,#bca2f125,transparent 36%),linear-gradient(150deg,#1d1925,#100f15 68%);box-shadow:0 26px 100px #000b;text-align:center;scrollbar-color:#78638f transparent;scrollbar-width:thin;animation:credits-arrive .4s cubic-bezier(.2,.8,.2,1) both}
-.credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Outfit',sans-serif;letter-spacing:-.7px}
 .credits-page>.profile-kicker{margin:0 auto 9px}
-.credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.6px}
+.credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Outfit',sans-serif;letter-spacing:-1.6px}
 .credits-intro{max-width:410px;margin:12px auto 23px;color:#aaa2b1;font-size:11px;line-height:1.7}
 .credits-stack{display:grid;gap:10px;text-align:left}
 .credit-card{position:relative;display:flex;align-items:flex-start;gap:14px;overflow:hidden;padding:15px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(110deg,#cbb6ff0b,#ffc9df08,#b6eddd07)}
 .credit-icon{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d7bcff35;border-radius:13px;background:#cbb2ff15;color:#e6d3ff;font-size:19px}
 .credit-cloud{color:#c6eee2;background:#b8e9dc12;border-color:#b8e9dc30}
+.credit-search{color:#e7d3ff;background:#d9c4ff15;border-color:#d9c4ff32}
 .credit-spark{color:#ffd2e4;background:#fac4dd12;border-color:#fac4dd30}
 .credit-card>div{position:relative;z-index:1}
 .credit-card .profile-kicker{font-size:7px;margin:1px 0 5px}
-.credit-card h3{margin:0;font:600 13px 'Space Grotesk',sans-serif}
+.credit-card h3{margin:0;font:600 13px 'Outfit',sans-serif}
 .credit-card p{margin:4px 0 7px;color:#a29aa9;font-size:9px;line-height:1.5}
 .credit-card a{display:inline-flex;align-items:center;gap:5px;color:#ddc3ff;font-size:9px;text-decoration:none}
 .credit-card a:hover{text-decoration:underline}
 .credit-glow{position:absolute;right:-43px;top:-64px;width:140px;height:140px;border-radius:50%;background:#d4baff16;filter:blur(32px);animation:achievement-glow 5s ease-in-out infinite alternate}
-.credits-back{margin-top:18px;border:1px solid #ffffff18;border-radius:8px;padding:8px 12px;background:#ffffff08;color:#ded6e6;font:500 10px 'DM Sans',sans-serif;cursor:pointer}
+.credits-back{margin-top:18px;border:1px solid #ffffff18;border-radius:8px;padding:8px 12px;background:#ffffff08;color:#ded6e6;font:500 10px 'Manrope',sans-serif;cursor:pointer}
 .credits-back:hover{border-color:#d8b8ff66}
 .credits-constellation{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .credits-constellation i,.credits-constellation b,.credits-constellation span{position:absolute;color:#e3c9ff77;font-style:normal;text-shadow:0 0 14px #dbbdff;animation:credit-twinkle 4s ease-in-out infinite}

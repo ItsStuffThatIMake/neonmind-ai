@@ -1,0 +1,23 @@
+.web-search-toggle{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff06;color:#a49baa;font:600 11px 'Manrope',sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.web-search-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round}
+.web-search-toggle b{border-radius:5px;padding:3px 5px;background:#ffffff0b;color:#8e8796;font-size:9px;font-weight:600}
+.web-search-toggle.active{border-color:#c8adff56;background:linear-gradient(110deg,#c9adff19,#f4c2dd12,#aceada12);color:#e0d0f4}
+.web-search-toggle.active b{background:#ceb4ff25;color:#e3cfff}
+.web-search-toggle:hover{border-color:#d6b7ff80}
+.composer-tools{flex-wrap:wrap}
+.composer-tools .tools-spacer{display:none}
+.web-search-toggle{margin-left:auto}
+.message-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:12px;padding-top:9px;border-top:1px solid #ffffff15}
+.message-sources strong{grid-column:1/-1;color:#c9b4e1;font-size:9px;letter-spacing:.7px}
+.message-sources a{min-width:0;overflow:hidden;padding:5px 7px;border:1px solid #ffffff10;border-radius:6px;background:#ffffff06;color:#c4b1db;font-size:9px;text-decoration:none;text-overflow:ellipsis;white-space:nowrap}
+.message-sources a:hover{border-color:#c9a7f466;color:#f0dfff}
+body[data-theme="light"] .web-search-toggle{border-color:#3e304e21;background:#ffffffa8;color:#655b70}
+body[data-theme="light"] .web-search-toggle b{background:#3e304e0c;color:#756b80}
+body[data-theme="light"] .web-search-toggle.active{border-color:#9c7bbc77;background:linear-gradient(110deg,#e9dcff,#ffedf5,#e5f7f0);color:#624b7a}
+body[data-theme="light"] .web-search-toggle.active b{background:#d9c6ed;color:#5a4371}
+body[data-theme="light"] .message-sources{border-color:#40334d1c}
+body[data-theme="light"] .message-sources strong{color:#70558b}
+body[data-theme="light"] .message-sources a{border-color:#4939581a;background:#f7f2fc;color:#70558b}
+body[data-theme="light"] .message-sources a:hover{border-color:#9573b9;color:#4f3869}
+@media(max-width:700px){.composer-tools{gap:6px}.mode-control select{max-width:138px}.style-option{font-size:10px;padding:7px 7px}.web-search-toggle{min-height:32px;padding:6px 8px;font-size:10px}}
+@media(max-width:390px){.web-search-toggle{gap:5px;font-size:9px}.message-sources{grid-template-columns:1fr}}

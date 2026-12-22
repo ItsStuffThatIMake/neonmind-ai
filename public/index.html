@@ -9,11 +9,12 @@
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/features.css">
   <link rel="stylesheet" href="/visuals.css">
   <link rel="stylesheet" href="/profile.css">
+  <link rel="stylesheet" href="/search.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/app.js" defer></script>
 </head>
@@ -76,7 +77,11 @@
             </select>
           </label>
           <div class="style-switch" role="group" aria-label="Response style"><button class="style-option active" data-style="balanced">Balanced</button><button class="style-option" data-style="creative">Creative</button><button class="style-option" data-style="concise">Concise</button></div>
-          <span class="tools-spacer"></span><span class="model-caption"><i></i> READY TO EXPLORE</span>
+          <button class="web-search-toggle active" id="web-search-toggle" type="button" aria-pressed="true" title="Automatically search the web for factual questions">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.9 10h14.2M10 2.8c2 2 3 4.4 3 7.2s-1 5.2-3 7.2c-2-2-3-4.4-3-7.2s1-5.2 3-7.2Z"/></svg>
+            <span>Web search</span><b id="web-search-state">On</b>
+          </button>
+          <span class="tools-spacer"></span>
         </div>
         <form class="composer" id="composer">
           <textarea id="prompt" rows="1" placeholder="Ask anything..." aria-label="Message NeonMind"></textarea>
@@ -146,6 +151,7 @@
       <p class="credits-intro">NeonMind is a small, independent AI chat project made for curious minds, thoughtful questions, and big ideas.</p>
       <div class="credits-stack">
         <article class="credit-card"><span class="credit-icon credit-brain">✦</span><div><span class="profile-kicker">THE THINKING ENGINE</span><h3>AI by Groq</h3><p>Fast language-model responses help power your conversations.</p><a href="https://groq.com/" target="_blank" rel="noreferrer">Discover Groq <span>↗</span></a></div><i class="credit-glow"></i></article>
+        <article class="credit-card"><span class="credit-icon credit-search">⌕</span><div><span class="profile-kicker">FRESH FACTS, WITH SOURCES</span><h3>Web search by DuckDuckGo</h3><p>When enabled, factual questions are sent to DuckDuckGo for current results and linked sources.</p><a href="https://duckduckgo.com/" target="_blank" rel="noreferrer">Discover DuckDuckGo <span>↗</span></a></div><i class="credit-glow"></i></article>
         <article class="credit-card"><span class="credit-icon credit-cloud">◌</span><div><span class="profile-kicker">YOUR DIGITAL HOME</span><h3>Accounts by Supabase</h3><p>Authentication and private cloud storage keep your profile and chats in sync.</p><a href="https://supabase.com/" target="_blank" rel="noreferrer">Discover Supabase <span>↗</span></a></div><i class="credit-glow"></i></article>
         <article class="credit-card"><span class="credit-icon credit-spark">✧</span><div><span class="profile-kicker">BUILT WITH CURIOSITY</span><h3>NeonMind, by ItsStuffThatIMake</h3><p>See how the project is made, explore its code, or follow what comes next.</p><a href="https://github.com/ItsStuffThatIMake/neonmind-ai" target="_blank" rel="noreferrer">Visit the GitHub project <span>↗</span></a></div><i class="credit-glow"></i></article>
       </div>

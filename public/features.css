@@ -12,39 +12,39 @@
 .mode-control option{background:#17151e;color:#eee}
 .auth-gate{position:fixed;z-index:10;inset:0;display:grid;place-items:center;overflow:auto;padding:24px;background:radial-gradient(ellipse at 50% 35%,#241832e8,#0b0b10f7 65%);backdrop-filter:blur(16px)}
 .auth-card{width:min(410px,100%);border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#19161fef,#100f15fa);padding:30px 32px 25px;box-shadow:0 25px 100px #0009,0 0 70px #a46aff14;text-align:center;animation:rise .35s ease both}
-.auth-brand{display:flex;align-items:center;justify-content:center;gap:9px;color:#f6f3fa;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:9px;color:#f6f3fa;font:700 19px 'Outfit',sans-serif;letter-spacing:-.7px}
 .auth-brand .brand-mark{width:31px;height:31px}
 .auth-brand .brand-mark svg{width:22px}
 .auth-orbit{width:50px;height:50px;margin:25px auto 16px;border:1px solid #ffffff16;border-radius:17px;background:radial-gradient(circle at 35% 30%,#44305e,#17121e);display:grid;place-items:center;position:relative;box-shadow:0 0 40px #a260ff20;transform:rotate(-7deg)}
 .auth-orbit span{font-size:24px;color:#dfc4ff;text-shadow:0 0 16px #b36cff}
 .auth-orbit i,.auth-orbit b{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfadff;box-shadow:0 0 10px #e0adff}
 .auth-orbit i{top:-2px;right:9px}.auth-orbit b{bottom:6px;left:-2px}
-.auth-card h1{font:600 25px 'Space Grotesk',sans-serif;letter-spacing:-.8px;margin:0}
+.auth-card h1{font:600 25px 'Outfit',sans-serif;letter-spacing:-.8px;margin:0}
 .auth-card>p{color:#96919e;font-size:12px;line-height:1.6;margin:8px auto 21px}
 #auth-form{display:grid;gap:13px;text-align:left}
 .auth-card label,.profile-modal label{display:grid;gap:6px;text-align:left;font-size:11px;color:#c5c0cc}
 .auth-card input,.profile-modal input,.profile-modal select{width:100%;border:1px solid #ffffff17;border-radius:9px;background:#ffffff07;color:#f2eff6;padding:11px 12px;font-size:12px;outline:none}
 .auth-card input::placeholder{color:#716d79}
-.auth-submit{border:0;border-radius:9px;background:linear-gradient(105deg,#9b6ee5,#cf78bd);color:white;padding:11px 15px;font:600 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 6px 22px #a06ae52c;transition:filter .15s,transform .15s}
+.auth-submit{border:0;border-radius:9px;background:linear-gradient(105deg,#9b6ee5,#cf78bd);color:white;padding:11px 15px;font:600 12px 'Manrope',sans-serif;cursor:pointer;box-shadow:0 6px 22px #a06ae52c;transition:filter .15s,transform .15s}
 .auth-submit:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .auth-submit:disabled{opacity:.55;cursor:wait;transform:none}
 .auth-message{min-height:17px;color:#e6c6ff!important;font-size:11px!important;margin:11px auto 0!important}
 .auth-setup{border:1px solid #f6bc8140;border-radius:9px;background:#f6bc8110;color:#e9c79e;padding:12px;text-align:left;font-size:11px;line-height:1.6}
 .auth-setup code{color:#fff0d3}
-.auth-switch{border:0;background:transparent;color:#c8a9f3;font:500 11px 'DM Sans',sans-serif;margin:12px 0 0;cursor:pointer}
+.auth-switch{border:0;background:transparent;color:#c8a9f3;font:500 11px 'Manrope',sans-serif;margin:12px 0 0;cursor:pointer}
 .auth-switch:hover{text-decoration:underline}
 .auth-footnote{display:block;color:#716c79;font-size:9px;margin-top:20px}
 .modal-backdrop{position:fixed;z-index:8;inset:0;display:grid;place-items:center;padding:20px;background:#050408b8;backdrop-filter:blur(9px)}
 .profile-modal{position:relative;width:min(410px,100%);border:1px solid #ffffff1a;border-radius:17px;background:linear-gradient(145deg,#1b1821,#111015);padding:25px;box-shadow:0 24px 80px #0009;animation:rise .2s ease both}
 .modal-close{position:absolute;top:13px;right:15px;border:0;background:transparent;color:#a6a0ad;font-size:23px;cursor:pointer}
 .modal-heading{display:flex;align-items:center;gap:13px;margin:0 0 22px}
-.avatar-large{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#9468e0,#d27cb4);font:600 17px 'Space Grotesk',sans-serif}
-.modal-heading h2{font:600 17px 'Space Grotesk',sans-serif;margin:0}
+.avatar-large{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#9468e0,#d27cb4);font:600 17px 'Outfit',sans-serif}
+.modal-heading h2{font:600 17px 'Outfit',sans-serif;margin:0}
 .modal-heading p{font-size:10px;color:#898492;margin:4px 0 0}
 #profile-form{display:grid;gap:16px}
 .profile-modal select option{background:#17151e}
 .modal-actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.sign-out{border:1px solid #ffffff1b;border-radius:8px;background:transparent;color:#c9c4cf;padding:10px 12px;font:500 11px 'DM Sans',sans-serif;cursor:pointer}
+.sign-out{border:1px solid #ffffff1b;border-radius:8px;background:transparent;color:#c9c4cf;padding:10px 12px;font:500 11px 'Manrope',sans-serif;cursor:pointer}
 .sign-out:hover{border-color:#ff898966;color:#ffb5b1}
 .save-profile{min-width:120px}
 body[data-theme="light"]{color-scheme:light;--bg:#f4f1f8;--panel:#fff;--muted:#716d79;--line:rgba(50,35,70,.12);--text:#292433;background:var(--bg);color:var(--text)}

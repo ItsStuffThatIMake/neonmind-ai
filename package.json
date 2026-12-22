@@ -4,7 +4,7 @@
   "private": true,
   "description": "A polished, lightweight AI chat app powered by Groq.",
   "scripts": {
-    "start": "node --env-file=.env server.js"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=20.6.0"

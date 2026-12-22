@@ -4,12 +4,17 @@ const path = require('node:path');
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const PORT = Number(process.env.PORT || 3000);
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const STYLES = {
   balanced: 'Be helpful, clear, and thoughtful. Use concise formatting when it improves readability.',
   creative: 'Be imaginative, vivid, and original while staying useful and accurate.',
   concise: 'Answer directly and briefly. Prefer the shortest complete answer.'
+};
+const MODES = {
+  general: 'Adapt to the user’s goal and explain your reasoning clearly.',
+  school: 'Act as a patient tutor. Help the learner understand and practice rather than simply completing graded work for them.',
+  work: 'Be professional, organized, and action-oriented. Use clear next steps when useful.',
+  writing: 'Help the user write with a strong voice, clear structure, and appropriate tone.',
+  coding: 'Be a careful coding partner. Explain important trade-offs and provide practical, correct examples.'
 };
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -17,6 +22,31 @@ const MIME_TYPES = {
   '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml'
 };
+
+function loadLocalEnvironment() {
+  const envPath = path.join(ROOT, '.env');
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const separator = trimmed.indexOf('=');
+    if (separator < 1) continue;
+    const name = trimmed.slice(0, separator).trim();
+    let value = trimmed.slice(separator + 1).trim();
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name) || process.env[name]) continue;
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    process.env[name] = value;
+  }
+}
+
+loadLocalEnvironment();
+
+const PORT = Number(process.env.PORT || 3000);
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 
 function sendJson(res, status, value) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -34,6 +64,18 @@ async function readJson(req, maxBytes = 32_768) {
   } catch {
     throw Object.assign(new Error('Request body must be valid JSON.'), { status: 400 });
   }
+}
+
+async function verifyUser(req) {
+  const token = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!token || !SUPABASE_URL || !SUPABASE_ANON_KEY) return false;
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(10_000)
+  });
+  if (!response.ok) return false;
+  const user = await response.json();
+  return typeof user.id === 'string';
 }
 
 function serveStatic(req, res) {
@@ -60,19 +102,38 @@ function serveStatic(req, res) {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'no-referrer'
     });
-    res.end(content);
+    res.end(req.method === 'HEAD' ? undefined : content);
   });
 }
 
 const server = http.createServer(async (req, res) => {
+  if (req.method === 'GET' && req.url === '/api/config') {
+    sendJson(res, 200, {
+      supabaseUrl: SUPABASE_URL,
+      supabaseAnonKey: SUPABASE_ANON_KEY,
+      authConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+    });
+    return;
+  }
+
   if (req.method === 'POST' && req.url === '/api/chat') {
     if (!process.env.GROQ_API_KEY) {
-      sendJson(res, 503, { error: 'Add GROQ_API_KEY to your .env file, then restart NeonMind.' });
+      sendJson(res, 503, { error: 'Add GROQ_API_KEY to your server environment, then restart NeonMind.' });
+      return;
+    }
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+      sendJson(res, 503, { error: 'Cloud sign-in is not configured yet. Add the Supabase settings to your server environment.' });
       return;
     }
     try {
+      if (!await verifyUser(req)) {
+        sendJson(res, 401, { error: 'Please sign in again to continue.' });
+        return;
+      }
+
       const body = await readJson(req);
-      const style = body.style in STYLES ? body.style : 'balanced';
+      const style = typeof body.style === 'string' && Object.hasOwn(STYLES, body.style) ? body.style : 'balanced';
+      const mode = typeof body.mode === 'string' && Object.hasOwn(MODES, body.mode) ? body.mode : 'general';
       if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 30) {
         sendJson(res, 400, { error: 'Send between 1 and 30 chat messages.' });
         return;
@@ -96,7 +157,7 @@ const server = http.createServer(async (req, res) => {
         },
         body: JSON.stringify({
           model: MODEL,
-          messages: [{ role: 'system', content: `You are NeonMind, a friendly and capable AI assistant. ${STYLES[style]}` }, ...messages],
+          messages: [{ role: 'system', content: `You are NeonMind, a friendly and capable AI assistant. ${MODES[mode]} ${STYLES[style]}` }, ...messages],
           temperature: style === 'creative' ? 0.9 : 0.7
         }),
         signal: AbortSignal.timeout(60_000)

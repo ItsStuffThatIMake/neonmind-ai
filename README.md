@@ -1,23 +1,39 @@
 # NeonMind ✦
 
-A polished, responsive AI chat app powered by Groq. NeonMind includes conversation history in your browser, starter prompts, response-style controls, and a tiny dependency-free Node.js server that keeps your Groq API key off the client.
+A polished Groq-powered AI chat app with Supabase email accounts, cloud-synced chats and profiles, five conversation modes, light/dark themes, and a custom favicon. The small Node.js server keeps the Groq API key off the browser and verifies signed-in users before forwarding chat requests.
+
+## What you need
+
+- Node.js 20.6 or newer
+- A Groq API key
+- A Supabase project
+
+## Set up Supabase
+
+1. Create a Supabase project.
+2. In **Project Settings → API**, copy the **Project URL** and the **anon/public key**. Do not use the `service_role` key in this app.
+3. Open the Supabase **SQL Editor**, paste in [`supabase/schema.sql`](supabase/schema.sql), and run it. The schema enables row-level security so accounts can access only their own profile and chats.
+4. In **Authentication → URL Configuration**, set the Site URL to your app address. For local development, use `http://localhost:3000`. Add the hosted URL to the redirect URLs when you deploy.
+5. In **Authentication → Providers → Email**, decide whether to require email confirmation. If enabled, users must confirm their email before signing in.
 
 ## Run locally
 
-Requires Node.js 20.6 or newer.
-
 1. Copy `.env.example` to `.env`.
-2. Add your Groq API key to `GROQ_API_KEY` in `.env`.
+2. Set `GROQ_API_KEY`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` in `.env`.
 3. Run `npm start` and open [http://localhost:3000](http://localhost:3000).
+4. Create an account in NeonMind. Your chats and profile are saved to Supabase and will sync anywhere this app is deployed.
 
-The API key is used only by the local server and is excluded from Git. Never paste it into browser code or commit it. Set `GROQ_MODEL` or `PORT` in `.env` to override the defaults.
+The Supabase anon/public key is designed for browser use and is protected by the database's row-level security policies. Never add a Supabase `service_role` key or Groq API key to frontend code or commit secrets. `.env` is ignored by Git.
 
-## Stack
+## Deploy for cross-device access
 
-- Vanilla HTML, CSS, and JavaScript
-- Node.js built-in HTTP server and `fetch` (no runtime dependencies)
-- Groq's OpenAI-compatible chat completions API
+Deploy this repository as a Node web service on a host such as Render. Set the start command to `npm start`, then add `GROQ_API_KEY`, `GROQ_MODEL`, `SUPABASE_URL`, and `SUPABASE_ANON_KEY` as the host's environment variables. Set `PORT` only if the host requires it. Update Supabase's Site URL and redirect URLs to the deployed address.
 
-## Notes
+## Features
 
-Chat history is stored in this browser's local storage. Requests are sent to the server, which adds the system prompt and forwards messages to Groq. A Groq API key and network access are required for replies.
+- Email sign-up/sign-in and profile editing
+- Cloud-persisted profiles and chats with per-user row-level security
+- Conversation modes: General, Schoolwork, Work, Writing, and Coding
+- User-selectable dark and light themes, saved to the profile
+- Responsive interface, conversation starters, response styles, and custom SVG branding/favicon
+- No server-side npm dependencies; uses Node.js built-ins and Supabase's browser client

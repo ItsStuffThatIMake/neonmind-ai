@@ -1,0 +1,93 @@
+[hidden]{display:none!important}
+.profile-button{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.profile-button:disabled{opacity:.55;cursor:default}
+.profile-copy{min-width:0;flex:1}
+.profile-copy strong,.profile-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-button:not(:disabled):hover .profile-copy strong{color:#d8baff}
+.mode-control{display:flex;align-items:center;gap:7px}
+.mode-control>span{font-size:8px;letter-spacing:1.1px;color:#777381;font-weight:700}
+.mode-control select,.profile-modal select,.profile-modal input,.auth-card input{font:inherit}
+.mode-control select{max-width:145px;border:1px solid #ffffff14;border-radius:7px;background:#ffffff08;color:#d9d4e0;padding:6px 8px;font-size:10px;outline:none}
+.mode-control select:focus,.profile-modal select:focus,.profile-modal input:focus,.auth-card input:focus{border-color:#b88aff}
+.mode-control option{background:#17151e;color:#eee}
+.auth-gate{position:fixed;z-index:10;inset:0;display:grid;place-items:center;overflow:auto;padding:24px;background:radial-gradient(ellipse at 50% 35%,#241832e8,#0b0b10f7 65%);backdrop-filter:blur(16px)}
+.auth-card{width:min(410px,100%);border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#19161fef,#100f15fa);padding:30px 32px 25px;box-shadow:0 25px 100px #0009,0 0 70px #a46aff14;text-align:center;animation:rise .35s ease both}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:9px;color:#f6f3fa;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.auth-brand .brand-mark{width:31px;height:31px}
+.auth-brand .brand-mark svg{width:22px}
+.auth-orbit{width:50px;height:50px;margin:25px auto 16px;border:1px solid #ffffff16;border-radius:17px;background:radial-gradient(circle at 35% 30%,#44305e,#17121e);display:grid;place-items:center;position:relative;box-shadow:0 0 40px #a260ff20;transform:rotate(-7deg)}
+.auth-orbit span{font-size:24px;color:#dfc4ff;text-shadow:0 0 16px #b36cff}
+.auth-orbit i,.auth-orbit b{position:absolute;width:4px;height:4px;border-radius:50%;background:#dfadff;box-shadow:0 0 10px #e0adff}
+.auth-orbit i{top:-2px;right:9px}.auth-orbit b{bottom:6px;left:-2px}
+.auth-card h1{font:600 25px 'Space Grotesk',sans-serif;letter-spacing:-.8px;margin:0}
+.auth-card>p{color:#96919e;font-size:12px;line-height:1.6;margin:8px auto 21px}
+#auth-form{display:grid;gap:13px;text-align:left}
+.auth-card label,.profile-modal label{display:grid;gap:6px;text-align:left;font-size:11px;color:#c5c0cc}
+.auth-card input,.profile-modal input,.profile-modal select{width:100%;border:1px solid #ffffff17;border-radius:9px;background:#ffffff07;color:#f2eff6;padding:11px 12px;font-size:12px;outline:none}
+.auth-card input::placeholder{color:#716d79}
+.auth-submit{border:0;border-radius:9px;background:linear-gradient(105deg,#9b6ee5,#cf78bd);color:white;padding:11px 15px;font:600 12px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 6px 22px #a06ae52c;transition:filter .15s,transform .15s}
+.auth-submit:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.auth-submit:disabled{opacity:.55;cursor:wait;transform:none}
+.auth-message{min-height:17px;color:#e6c6ff!important;font-size:11px!important;margin:11px auto 0!important}
+.auth-setup{border:1px solid #f6bc8140;border-radius:9px;background:#f6bc8110;color:#e9c79e;padding:12px;text-align:left;font-size:11px;line-height:1.6}
+.auth-setup code{color:#fff0d3}
+.auth-switch{border:0;background:transparent;color:#c8a9f3;font:500 11px 'DM Sans',sans-serif;margin:12px 0 0;cursor:pointer}
+.auth-switch:hover{text-decoration:underline}
+.auth-footnote{display:block;color:#716c79;font-size:9px;margin-top:20px}
+.modal-backdrop{position:fixed;z-index:8;inset:0;display:grid;place-items:center;padding:20px;background:#050408b8;backdrop-filter:blur(9px)}
+.profile-modal{position:relative;width:min(410px,100%);border:1px solid #ffffff1a;border-radius:17px;background:linear-gradient(145deg,#1b1821,#111015);padding:25px;box-shadow:0 24px 80px #0009;animation:rise .2s ease both}
+.modal-close{position:absolute;top:13px;right:15px;border:0;background:transparent;color:#a6a0ad;font-size:23px;cursor:pointer}
+.modal-heading{display:flex;align-items:center;gap:13px;margin:0 0 22px}
+.avatar-large{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#9468e0,#d27cb4);font:600 17px 'Space Grotesk',sans-serif}
+.modal-heading h2{font:600 17px 'Space Grotesk',sans-serif;margin:0}
+.modal-heading p{font-size:10px;color:#898492;margin:4px 0 0}
+#profile-form{display:grid;gap:16px}
+.profile-modal select option{background:#17151e}
+.modal-actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.sign-out{border:1px solid #ffffff1b;border-radius:8px;background:transparent;color:#c9c4cf;padding:10px 12px;font:500 11px 'DM Sans',sans-serif;cursor:pointer}
+.sign-out:hover{border-color:#ff898966;color:#ffb5b1}
+.save-profile{min-width:120px}
+body[data-theme="light"]{color-scheme:light;--bg:#f4f1f8;--panel:#fff;--muted:#716d79;--line:rgba(50,35,70,.12);--text:#292433;background:var(--bg);color:var(--text)}
+body[data-theme="light"] .sidebar{background:#fcfbfe;border-color:#29243316}
+body[data-theme="light"] .brand{color:#322a3d}
+body[data-theme="light"] .brand-light{color:#81798a}
+body[data-theme="light"] .new-chat{background:#fff;border-color:#322a3d1c;color:#393142}
+body[data-theme="light"] .new-chat:hover{background:#f5efff}
+body[data-theme="light"] .history-item{color:#777180}
+body[data-theme="light"] .history-item:hover,body[data-theme="light"] .history-item.active{color:#332a42;background:#eee8f5}
+body[data-theme="light"] .model-card{background:#fff;border-color:#322a3d16}
+body[data-theme="light"] .model-card strong,body[data-theme="light"] .profile-copy strong{color:#342d3d}
+body[data-theme="light"] .model-card small,body[data-theme="light"] .profile-copy small{color:#827c8b}
+body[data-theme="light"] .profile{border-color:#322a3d16}
+body[data-theme="light"] .main-panel{background:radial-gradient(ellipse at 50% 30%,#f1e8ff 0%,#faf9fc 53%,#f6f4f8 100%)}
+body[data-theme="light"] .topbar{border-color:#322a3d16}
+body[data-theme="light"] .model-select{color:#37303f}
+body[data-theme="light"] .model-version{border-color:#322a3d24;color:#7a7284}
+body[data-theme="light"] .connection,body[data-theme="light"] .github-link{color:#716b7b}
+body[data-theme="light"] .welcome-copy{color:#716b7b}
+body[data-theme="light"] .eyebrow{color:#777080}
+body[data-theme="light"] .suggestion{background:#ffffffb8;border-color:#5a476014;color:#342d3d;box-shadow:0 5px 20px #53376b08}
+body[data-theme="light"] .suggestion:hover{background:#fff;border-color:#a47bdc7a}
+body[data-theme="light"] .suggestion small{color:#817b89}
+body[data-theme="light"] .suggestion>b{color:#7a7284}
+body[data-theme="light"] .message-content{background:#fff;border-color:#332a4214;color:#37303f;box-shadow:0 4px 16px #34263d08}
+body[data-theme="light"] .message.user .message-content{background:#eadfff;color:#34273f;border-color:#c1a2ed55}
+body[data-theme="light"] .message.assistant .message-avatar{background:#eee5fb;color:#8257bc;border-color:#bea2e455}
+body[data-theme="light"] .mode-control>span,body[data-theme="light"] .model-caption{color:#777080}
+body[data-theme="light"] .mode-control select{background:#fff;color:#40374b;border-color:#322a3d20}
+body[data-theme="light"] .mode-control option{background:#fff;color:#342d3d}
+body[data-theme="light"] .style-option{color:#777080}
+body[data-theme="light"] .style-option.active{color:#7045a7;background:#eaddf7}
+body[data-theme="light"] .composer{background:#fff;border-color:#322a3d21;box-shadow:0 8px 35px #49365812}
+body[data-theme="light"] .composer textarea{color:#332d3c}
+body[data-theme="light"] .composer textarea::placeholder,body[data-theme="light"] .hint{color:#8a8492}
+body[data-theme="light"] .disclaimer{color:#777180}
+body[data-theme="light"] .disclaimer span{color:#655e6e}
+body[data-theme="light"] .mobile-menu{color:#595263}
+body[data-theme="light"] .profile-modal{background:#fff;color:#302939;border-color:#342a3d1c}
+body[data-theme="light"] .profile-modal label{color:#625a6c}
+body[data-theme="light"] .profile-modal input,body[data-theme="light"] .profile-modal select{background:#faf9fc;color:#302939;border-color:#342a3d24}
+body[data-theme="light"] .profile-modal select option{background:#fff}
+body[data-theme="light"] .modal-heading p{color:#797281}
+body[data-theme="light"] .sign-out{color:#51495b;border-color:#342a3d24}
+@media(max-width:700px){.auth-card{padding:27px 22px 22px}.composer-tools{gap:6px}.mode-control{gap:4px}.mode-control select{max-width:118px;padding:6px 5px}.style-option{padding:5px 5px}}

@@ -5,37 +5,52 @@ const messagesEl = $('#messages');
 const welcomeEl = $('#welcome');
 const sendButton = $('#send-button');
 const historyList = $('#history-list');
-const STORAGE_KEY = 'neonmind.chats.v1';
-let chats = loadChats();
+const authGate = $('#auth-gate');
+const authForm = $('#auth-form');
+const authMessage = $('#auth-message');
+const authName = $('#auth-name');
+const modeSelect = $('#mode-select');
+let supabaseClient;
+let session = null;
+let currentUser = null;
+let profile = null;
+let loadedUserId = null;
+let chats = [];
 let activeChatId = null;
 let selectedStyle = 'balanced';
+let selectedMode = 'general';
+let authMode = 'signin';
 let busy = false;
 let toastTimer;
 
-function loadChats() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    return Array.isArray(stored) ? stored : [];
-  } catch {
-    return [];
-  }
-}
-function saveChats() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, 20))); }
-  catch { showToast('Could not save chat history in this browser.'); }
-}
-function currentChat() { return chats.find((chat) => chat.id === activeChatId); }
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
   toast.classList.add('visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2800);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
 }
+
 function scrollToBottom() {
   const area = $('#chat-area');
   area.scrollTop = area.scrollHeight;
 }
+
+function setTheme(theme) {
+  const selected = theme === 'light' ? 'light' : 'dark';
+  document.body.dataset.theme = selected;
+  $('#theme-select').value = selected;
+}
+
+function renderProfile() {
+  const name = profile?.display_name || currentUser?.email?.split('@')[0] || 'Your profile';
+  const initial = name.trim().charAt(0).toUpperCase() || 'N';
+  $('#profile-name').textContent = name;
+  $('#profile-email').textContent = currentUser?.email || '';
+  $('#avatar-mini').textContent = initial;
+  $('#profile-initial').textContent = initial;
+}
+
 function renderHistory() {
   historyList.replaceChildren();
   for (const chat of chats) {
@@ -47,12 +62,13 @@ function renderHistory() {
     historyList.append(item);
   }
 }
+
 function addMessage(role, content, options = {}) {
   const row = document.createElement('div');
   row.className = `message ${role}${options.error ? ' error' : ''}`;
   const avatar = document.createElement('div');
   avatar.className = 'message-avatar';
-  avatar.textContent = role === 'user' ? 'Y' : '✦';
+  avatar.textContent = role === 'user' ? (profile?.display_name?.[0]?.toUpperCase() || 'Y') : '✦';
   const text = document.createElement('div');
   text.className = 'message-content';
   if (options.typing) {
@@ -68,20 +84,31 @@ function addMessage(role, content, options = {}) {
   scrollToBottom();
   return row;
 }
+
 function renderChat(chat) {
   messagesEl.replaceChildren();
-  for (const message of chat.messages) addMessage(message.role, message.content);
-  const hasMessages = chat.messages.length > 0;
+  if (chat) {
+    for (const message of chat.messages) addMessage(message.role, message.content);
+    selectedMode = chat.mode || 'general';
+  }
+  modeSelect.value = selectedMode;
+  const hasMessages = Boolean(chat?.messages.length);
   welcomeEl.hidden = hasMessages;
   messagesEl.classList.toggle('visible', hasMessages);
   renderHistory();
 }
+
+function currentChat() {
+  return chats.find((chat) => chat.id === activeChatId);
+}
+
 function openChat(id) {
   activeChatId = id;
   renderChat(currentChat());
   $('#sidebar').classList.remove('open');
   promptInput.focus();
 }
+
 function newChat() {
   activeChatId = null;
   messagesEl.replaceChildren();
@@ -93,22 +120,129 @@ function newChat() {
   updateSendButton();
   $('#sidebar').classList.remove('open');
 }
+
 function ensureChat(firstMessage) {
   if (currentChat()) return currentChat();
-  const chat = { id: crypto.randomUUID(), title: firstMessage.slice(0, 42), messages: [] };
+  const chat = {
+    id: crypto.randomUUID(),
+    title: firstMessage.slice(0, 60),
+    mode: selectedMode,
+    messages: []
+  };
   chats.unshift(chat);
   activeChatId = chat.id;
   return chat;
 }
+
 function updateSendButton() {
-  sendButton.disabled = busy || !promptInput.value.trim();
+  sendButton.disabled = busy || !promptInput.value.trim() || !currentUser;
 }
+
+async function loadProfile() {
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('display_name, theme')
+    .eq('id', currentUser.id)
+    .maybeSingle();
+  if (error) throw error;
+
+  if (data) {
+    profile = data;
+  } else {
+    profile = {
+      display_name: currentUser.user_metadata?.display_name || currentUser.email?.split('@')[0] || 'Curious mind',
+      theme: 'dark'
+    };
+    const { error: saveError } = await supabaseClient.from('profiles').insert({
+      id: currentUser.id,
+      display_name: profile.display_name,
+      theme: profile.theme
+    });
+    if (saveError) throw saveError;
+  }
+  setTheme(profile.theme);
+  renderProfile();
+}
+
+async function loadChats() {
+  const { data, error } = await supabaseClient
+    .from('chats')
+    .select('id, title, mode, messages, updated_at')
+    .order('updated_at', { ascending: false })
+    .limit(100);
+  if (error) throw error;
+  chats = (data || []).map((chat) => ({
+    ...chat,
+    mode: chat.mode || 'general',
+    messages: Array.isArray(chat.messages) ? chat.messages : []
+  }));
+  activeChatId = chats[0]?.id || null;
+  renderChat(currentChat());
+}
+
+async function saveChat(chat) {
+  const { error } = await supabaseClient.from('chats').upsert({
+    id: chat.id,
+    user_id: currentUser.id,
+    title: chat.title,
+    mode: chat.mode || 'general',
+    messages: chat.messages,
+    updated_at: new Date().toISOString()
+  });
+  if (error) throw error;
+}
+
+async function activateSession(nextSession) {
+  session = nextSession;
+  currentUser = nextSession.user;
+  authGate.hidden = true;
+  $('#profile-button').disabled = false;
+  updateSendButton();
+  if (loadedUserId === currentUser.id) return;
+  loadedUserId = currentUser.id;
+  try {
+    await loadProfile();
+    await loadChats();
+  } catch (error) {
+    loadedUserId = null;
+    showToast(`Could not load your cloud data: ${error.message}`);
+  }
+}
+
+function clearSession() {
+  session = null;
+  currentUser = null;
+  profile = null;
+  loadedUserId = null;
+  chats = [];
+  activeChatId = null;
+  authGate.hidden = false;
+  $('#profile-button').disabled = true;
+  renderProfile();
+  renderChat(null);
+  updateSendButton();
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const signingUp = mode === 'signup';
+  $('#auth-title').textContent = signingUp ? 'Create your account' : 'Welcome back';
+  $('#auth-subtitle').textContent = signingUp
+    ? 'Your chats, profile, and preferences—synced securely.'
+    : 'Sign in to pick up where you left off.';
+  $('#auth-submit').textContent = signingUp ? 'Create account' : 'Sign in';
+  $('#auth-switch').textContent = signingUp ? 'Already have an account? Sign in' : 'New here? Create an account';
+  $('#auth-name-field').hidden = !signingUp;
+  authName.required = signingUp;
+  authMessage.textContent = '';
+}
+
 async function sendMessage(rawText) {
   const content = rawText.trim();
-  if (!content || busy) return;
+  if (!content || busy || !currentUser || !session) return;
   const chat = ensureChat(content);
+  chat.mode = selectedMode;
   chat.messages.push({ role: 'user', content });
-  saveChats();
   renderChat(chat);
   const typing = addMessage('assistant', '', { typing: true });
   promptInput.value = '';
@@ -116,18 +250,30 @@ async function sendMessage(rawText) {
   busy = true;
   updateSendButton();
   try {
+    await saveChat(chat);
     const response = await fetch('/api/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: chat.messages, style: selectedStyle })
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        messages: chat.messages.slice(-30),
+        style: selectedStyle,
+        mode: chat.mode
+      })
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
     typing.remove();
     chat.messages.push({ role: 'assistant', content: data.reply });
     addMessage('assistant', data.reply);
-    saveChats();
     renderHistory();
+    try {
+      await saveChat(chat);
+    } catch (error) {
+      showToast(`Reply received, but cloud save failed: ${error.message}`);
+    }
   } catch (error) {
     typing.remove();
     addMessage('assistant', error.message || 'Could not reach NeonMind. Please try again.', { error: true });
@@ -138,6 +284,114 @@ async function sendMessage(rawText) {
     promptInput.focus();
   }
 }
+
+async function startApp() {
+  try {
+    const response = await fetch('/api/config');
+    const config = await response.json();
+    if (!response.ok) throw new Error('Could not read app configuration.');
+    if (!config.authConfigured) {
+      $('#auth-setup').hidden = false;
+      $('#auth-form').hidden = true;
+      $('#auth-switch').hidden = true;
+      return;
+    }
+    if (!window.supabase?.createClient) throw new Error('The sign-in library did not load. Check your internet connection and refresh.');
+    supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+    supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
+      if (nextSession) {
+        session = nextSession;
+        if (currentUser?.id !== nextSession.user.id) {
+          setTimeout(() => activateSession(nextSession), 0);
+        }
+      } else {
+        clearSession();
+      }
+    });
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (data.session) await activateSession(data.session);
+    else clearSession();
+  } catch (error) {
+    $('#auth-message').textContent = error.message || 'Could not connect to NeonMind.';
+  }
+}
+
+authForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) return;
+  const email = $('#auth-email').value.trim();
+  const password = $('#auth-password').value;
+  const submit = $('#auth-submit');
+  submit.disabled = true;
+  authMessage.textContent = '';
+  try {
+    if (authMode === 'signup') {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: authName.value.trim() } }
+      });
+      if (error) throw error;
+      if (data.session) await activateSession(data.session);
+      else authMessage.textContent = 'Check your email to confirm your account, then sign in.';
+    } else {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await activateSession(data.session);
+    }
+  } catch (error) {
+    authMessage.textContent = error.message || 'Sign-in failed. Please try again.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+$('#auth-switch').addEventListener('click', () => setAuthMode(authMode === 'signin' ? 'signup' : 'signin'));
+$('#profile-button').addEventListener('click', () => {
+  if (!currentUser) return;
+  $('#profile-name-input').value = profile?.display_name || '';
+  $('#theme-select').value = profile?.theme || 'dark';
+  $('#profile-modal').hidden = false;
+});
+$('#profile-close').addEventListener('click', () => { $('#profile-modal').hidden = true; });
+$('#profile-modal').addEventListener('click', (event) => {
+  if (event.target === $('#profile-modal')) $('#profile-modal').hidden = true;
+});
+$('#profile-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const displayName = $('#profile-name-input').value.trim();
+  const theme = $('#theme-select').value === 'light' ? 'light' : 'dark';
+  if (!displayName) {
+    showToast('Add a display name before saving.');
+    return;
+  }
+  const saveButton = $('#save-profile');
+  saveButton.disabled = true;
+  try {
+    const { error } = await supabaseClient.from('profiles').upsert({
+      id: currentUser.id,
+      display_name: displayName,
+      theme,
+      updated_at: new Date().toISOString()
+    });
+    if (error) throw error;
+    profile = { display_name: displayName, theme };
+    setTheme(theme);
+    renderProfile();
+    $('#profile-modal').hidden = true;
+    showToast('Profile saved to your account.');
+  } catch (error) {
+    showToast(`Could not save your profile: ${error.message}`);
+  } finally {
+    saveButton.disabled = false;
+  }
+});
+$('#sign-out').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) showToast(`Could not sign out: ${error.message}`);
+  else $('#profile-modal').hidden = true;
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -165,12 +419,31 @@ document.querySelectorAll('.style-option').forEach((button) => {
     document.querySelectorAll('.style-option').forEach((option) => option.classList.toggle('active', option === button));
   });
 });
+modeSelect.addEventListener('change', async () => {
+  selectedMode = modeSelect.value;
+  const chat = currentChat();
+  if (!chat) return;
+  chat.mode = selectedMode;
+  try {
+    await saveChat(chat);
+    showToast('Chat mode saved.');
+  } catch (error) {
+    showToast(`Could not save chat mode: ${error.message}`);
+  }
+});
 document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     newChat();
   }
-  if (event.key === 'Escape') $('#sidebar').classList.remove('open');
+  if (event.key === 'Escape') {
+    $('#sidebar').classList.remove('open');
+    $('#profile-modal').hidden = true;
+  }
 });
-renderHistory();
+
+setAuthMode('signin');
+setTheme('dark');
+renderProfile();
 updateSendButton();
+startApp();

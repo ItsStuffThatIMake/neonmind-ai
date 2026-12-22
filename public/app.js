@@ -23,6 +23,25 @@ let authMode = 'signin';
 let busy = false;
 let toastTimer;
 
+const ACHIEVEMENTS = [
+  { id: 'first-chat', icon: '✦', title: 'First Light', description: 'Start your first conversation.', goal: 1, progress: (stats) => stats.chats, unit: 'chat' },
+  { id: 'five-chats', icon: '☄', title: 'Idea Hopper', description: 'Start five different conversations.', goal: 5, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'twenty-five-chats', icon: '🌙', title: 'Orbit Collector', description: 'Build a constellation of 25 chats.', goal: 25, progress: (stats) => stats.chats, unit: 'chats' },
+  { id: 'first-question', icon: '？', title: 'Curiosity Awakes', description: 'Ask your first question.', goal: 1, progress: (stats) => stats.questions, unit: 'question' },
+  { id: 'ten-questions', icon: '✧', title: 'Question Quest', description: 'Ask ten questions.', goal: 10, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'fifty-questions', icon: '☼', title: 'Wonder Machine', description: 'Ask 50 questions and keep exploring.', goal: 50, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'hundred-questions', icon: '✺', title: 'Supernova Mind', description: 'Reach 100 questions asked.', goal: 100, progress: (stats) => stats.questions, unit: 'questions' },
+  { id: 'school-mode', icon: '✎', title: 'Study Buddy', description: 'Try the Schoolwork mode.', goal: 1, progress: (stats) => Number(stats.modes.has('school')), unit: 'mode' },
+  { id: 'work-mode', icon: '▤', title: 'On a Mission', description: 'Try the Work mode.', goal: 1, progress: (stats) => Number(stats.modes.has('work')), unit: 'mode' },
+  { id: 'writing-mode', icon: '❝', title: 'Word Weaver', description: 'Try the Writing mode.', goal: 1, progress: (stats) => Number(stats.modes.has('writing')), unit: 'mode' },
+  { id: 'coding-mode', icon: '⌘', title: 'Code Explorer', description: 'Try the Coding mode.', goal: 1, progress: (stats) => Number(stats.modes.has('coding')), unit: 'mode' },
+  { id: 'mode-explorer', icon: '✧', title: 'Dimension Hopper', description: 'Explore all five conversation modes.', goal: 5, progress: (stats) => stats.modes.size, unit: 'modes' },
+  { id: 'light-theme', icon: '☀', title: 'Chasing Daylight', description: 'Make your profile glow in light mode.', goal: 1, progress: (stats) => Number(stats.theme === 'light'), unit: 'theme' },
+  { id: 'profile-name', icon: '♡', title: 'Name in Lights', description: 'Give your profile a display name.', goal: 1, progress: (stats) => Number(stats.hasName), unit: 'profile' },
+  { id: 'deep-dive', icon: '◎', title: 'Deep Diver', description: 'Ask ten questions in one conversation.', goal: 10, progress: (stats) => stats.longestChat, unit: 'questions' },
+  { id: 'many-modes', icon: '♧', title: 'Curiosity Without Borders', description: 'Try three different conversation modes.', goal: 3, progress: (stats) => stats.modes.size, unit: 'modes' }
+];
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -50,6 +69,73 @@ function renderProfile() {
   $('#profile-email').textContent = currentUser?.email || '';
   $('#avatar-mini').textContent = initial;
   $('#profile-initial').textContent = initial;
+  $('#profile-title').textContent = name;
+  $('#profile-page-email').textContent = currentUser?.email || 'Your settings sync across devices.';
+}
+
+function summarizePrompt(prompt) {
+  let summary = prompt.trim().replace(/^(?:hey|hi|hello)[,!.:\s]+/i, '').trim();
+  summary = summary.split(/\n|(?<=[.!?])\s+/)[0].replace(/\s+/g, ' ');
+  summary = summary
+    .replace(/^(?:please\s+)?(?:can|could|would)\s+you\s+help\s+me\s+/i, '')
+    .replace(/^(?:please\s+)?(?:can|could|would)\s+you\s+/i, '')
+    .replace(/^(?:please\s+)?(?:i want you to|i need you to|i want to|i need to)\s+/i, '')
+    .replace(/^(?:please\s+)+/i, '')
+    .trim();
+  if (!summary) summary = prompt.trim().replace(/\s+/g, ' ');
+  if (summary.length > 56) {
+    const shortened = summary.slice(0, 53);
+    const lastWordBoundary = shortened.lastIndexOf(' ');
+    summary = `${(lastWordBoundary > 0 ? shortened.slice(0, lastWordBoundary) : shortened).replace(/[.,;:!?]+$/, '')}…`;
+  }
+  return summary.charAt(0).toLocaleUpperCase() + summary.slice(1);
+}
+
+function getAchievementStats() {
+  const userMessages = chats.flatMap((chat) => chat.messages.filter((message) => message.role === 'user'));
+  const modes = new Set(chats.map((chat) => chat.mode || 'general'));
+  return {
+    chats: chats.length,
+    questions: userMessages.length,
+    modes,
+    longestChat: Math.max(0, ...chats.map((chat) => chat.messages.filter((message) => message.role === 'user').length)),
+    theme: profile?.theme || 'dark',
+    hasName: Boolean(profile?.display_name?.trim())
+  };
+}
+
+function renderAchievements() {
+  const stats = getAchievementStats();
+  const grid = $('#achievement-grid');
+  grid.replaceChildren();
+  let unlocked = 0;
+  for (const achievement of ACHIEVEMENTS) {
+    const current = Math.min(achievement.progress(stats), achievement.goal);
+    const isUnlocked = current >= achievement.goal;
+    if (isUnlocked) unlocked += 1;
+    const card = document.createElement('article');
+    card.className = `achievement-card${isUnlocked ? ' unlocked' : ' locked'}`;
+    const icon = document.createElement('span');
+    icon.className = 'achievement-icon';
+    icon.textContent = achievement.icon;
+    const title = document.createElement('strong');
+    title.textContent = achievement.title;
+    const description = document.createElement('p');
+    description.textContent = achievement.description;
+    const progress = document.createElement('div');
+    progress.className = 'achievement-progress';
+    const bar = document.createElement('span');
+    bar.style.width = `${Math.round((current / achievement.goal) * 100)}%`;
+    progress.append(bar);
+    const status = document.createElement('small');
+    status.textContent = isUnlocked ? 'UNLOCKED' : `${current} / ${achievement.goal} ${achievement.unit}`;
+    card.append(icon, title, description, progress, status);
+    grid.append(card);
+  }
+  $('#achievement-count').textContent = `${unlocked} / ${ACHIEVEMENTS.length} unlocked`;
+  $('#stat-chats').textContent = stats.chats;
+  $('#stat-questions').textContent = stats.questions;
+  $('#stat-modes').textContent = stats.modes.size;
 }
 
 function escapeHtml(value) {
@@ -213,7 +299,7 @@ function ensureChat(firstMessage) {
   if (currentChat()) return currentChat();
   const chat = {
     id: crypto.randomUUID(),
-    title: firstMessage.slice(0, 60),
+    title: summarizePrompt(firstMessage),
     mode: selectedMode,
     messages: []
   };
@@ -259,13 +345,25 @@ async function loadChats() {
     .order('updated_at', { ascending: false })
     .limit(100);
   if (error) throw error;
-  chats = (data || []).map((chat) => ({
-    ...chat,
-    mode: chat.mode || 'general',
-    messages: Array.isArray(chat.messages) ? chat.messages : []
-  }));
+  const titleUpdates = [];
+  chats = (data || []).map((chat) => {
+    const messages = Array.isArray(chat.messages) ? chat.messages : [];
+    const firstQuestion = messages.find((message) => message.role === 'user')?.content;
+    const title = firstQuestion ? summarizePrompt(firstQuestion) : chat.title;
+    if (title !== chat.title) titleUpdates.push({ id: chat.id, title });
+    return { ...chat, title, mode: chat.mode || 'general', messages };
+  });
   activeChatId = chats[0]?.id || null;
   renderChat(currentChat());
+  for (let offset = 0; offset < titleUpdates.length; offset += 10) {
+    const updates = await Promise.all(titleUpdates.slice(offset, offset + 10).map(({ id, title }) =>
+      supabaseClient.from('chats').update({ title }).eq('id', id)
+    ));
+    if (updates.some(({ error }) => error)) {
+      showToast('Some older chat titles could not be updated in the cloud.');
+      break;
+    }
+  }
 }
 
 async function saveChat(chat) {
@@ -440,9 +538,22 @@ $('#profile-button').addEventListener('click', () => {
   if (!currentUser) return;
   $('#profile-name-input').value = profile?.display_name || '';
   $('#theme-select').value = profile?.theme || 'dark';
+  renderAchievements();
   $('#profile-modal').hidden = false;
 });
 $('#profile-close').addEventListener('click', () => { $('#profile-modal').hidden = true; });
+$('#open-credits').addEventListener('click', () => {
+  $('#profile-modal').hidden = true;
+  $('#credits-modal').hidden = false;
+});
+$('#credits-close').addEventListener('click', () => { $('#credits-modal').hidden = true; });
+$('#credits-back').addEventListener('click', () => {
+  $('#credits-modal').hidden = true;
+  $('#profile-modal').hidden = false;
+});
+$('#credits-modal').addEventListener('click', (event) => {
+  if (event.target === $('#credits-modal')) $('#credits-modal').hidden = true;
+});
 $('#profile-modal').addEventListener('click', (event) => {
   if (event.target === $('#profile-modal')) $('#profile-modal').hidden = true;
 });
@@ -527,6 +638,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
     $('#sidebar').classList.remove('open');
     $('#profile-modal').hidden = true;
+    $('#credits-modal').hidden = true;
   }
 });
 

@@ -118,7 +118,7 @@ const server = http.createServer(async (req, res) => {
 
   if (req.method === 'POST' && req.url === '/api/chat') {
     if (!process.env.GROQ_API_KEY) {
-      sendJson(res, 503, { error: 'Add GROQ_API_KEY to your server environment, then restart NeonMind.' });
+      sendJson(res, 503, { error: 'The AI provider is not configured on the server yet.' });
       return;
     }
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
@@ -164,13 +164,14 @@ const server = http.createServer(async (req, res) => {
       });
       const result = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
-        const detail = result.error?.message || `Groq returned HTTP ${upstream.status}.`;
-        sendJson(res, upstream.status === 429 ? 429 : 502, { error: detail });
+        sendJson(res, upstream.status === 429 ? 429 : 502, {
+          error: `The AI provider couldn't complete your request (HTTP ${upstream.status}).`
+        });
         return;
       }
       const reply = result.choices?.[0]?.message?.content;
       if (typeof reply !== 'string' || !reply.trim()) {
-        sendJson(res, 502, { error: 'Groq returned an empty reply. Please try again.' });
+        sendJson(res, 502, { error: 'The AI provider returned an empty reply. Please try again.' });
         return;
       }
       sendJson(res, 200, { reply, model: MODEL });
@@ -179,7 +180,7 @@ const server = http.createServer(async (req, res) => {
       if (error.name === 'TimeoutError' || error.name === 'AbortError') {
         sendJson(res, 504, { error: 'The request took too long. Please try again.' });
       } else {
-        sendJson(res, error.status || 500, { error: error.status ? error.message : 'Something went wrong while contacting Groq.' });
+        sendJson(res, error.status || 500, { error: error.status ? error.message : 'Something went wrong while contacting the AI provider.' });
       }
     }
     return;

@@ -1,0 +1,112 @@
+.model-card .status-dot{background:#bdeddb;box-shadow:0 0 11px #aee8d877}
+.mode-control>span{font-size:10px}
+.mode-control select{font-size:13px;padding:8px 11px;max-width:175px}
+.style-switch{gap:5px}
+.style-option{font-size:12px;padding:8px 11px}
+.model-caption{font-size:9px}
+.chevron{display:none}
+.profile-backdrop{z-index:8}
+.profile-modal{width:min(900px,calc(100vw - 32px));max-height:min(90dvh,900px);overflow:hidden;padding:0;border-radius:22px}
+.profile-page-scroll{max-height:min(90dvh,900px);overflow:auto;padding:34px 38px 28px;scrollbar-color:#78638f transparent;scrollbar-width:thin}
+.profile-hero{position:relative;display:flex;align-items:center;gap:17px;padding:9px 5px 25px}
+.profile-hero::before{content:"";position:absolute;inset:-34px -38px 0;background:radial-gradient(ellipse at 18% 0%,#d1b3ff30,transparent 55%),radial-gradient(ellipse at 82% 20%,#ffc4df1f,transparent 54%);pointer-events:none}
+.profile-hero>*{position:relative;z-index:1}
+.profile-hero .avatar-large{width:63px;height:63px;border:1px solid #ffffff24;border-radius:20px;font-size:23px;box-shadow:0 8px 28px #bb91f830}
+.profile-hero h2{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0 3px;font:600 25px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.profile-hero p{margin:0;color:#97909f;font-size:11px}
+.profile-kicker{display:block;color:#b9a2d4;font-size:8px;font-weight:700;letter-spacing:1.55px}
+.profile-hero-orbit{position:absolute!important;right:9%;top:-19px;width:62px;height:62px;border:1px solid #d5b9ff25;border-radius:50%;animation:achievement-orbit 17s linear infinite}
+.profile-hero-orbit::before,.profile-hero-orbit::after{content:"";position:absolute;border:1px solid #ffc7df27;border-radius:50%;inset:10px -8px;transform:rotate(53deg)}
+.profile-hero-orbit::after{inset:-8px 10px;transform:rotate(-35deg)}
+.profile-hero-orbit i,.profile-hero-orbit b{position:absolute;width:6px;height:6px;background:#e6c9ff;border-radius:50%;box-shadow:0 0 12px #ddb8ff}
+.profile-hero-orbit i{top:8px;right:3px}.profile-hero-orbit b{left:1px;bottom:9px;background:#ffd1df}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.profile-stat{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:1px solid #ffffff12;border-radius:12px;background:linear-gradient(130deg,#d2b7ff0c,#ffcadf08,#b4edde08);position:relative;overflow:hidden}
+.profile-stat::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff000000 40%,#ffffff08 50%,transparent 65%);transform:translateX(-100%);animation:stat-shimmer 7s ease-in-out infinite}
+.profile-stat strong{font:600 23px 'Space Grotesk',sans-serif;background:linear-gradient(100deg,#d3bbff,#ffc6df,#bceee1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.profile-stat span{font-size:8px;letter-spacing:1.6px;color:#97909f;font-weight:700}
+.profile-section{margin-top:24px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px}
+.section-heading h3{margin:4px 0 0;font:600 17px 'Space Grotesk',sans-serif}
+.achievement-count{color:#aaa2b2;font-size:10px}
+.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.achievement-card{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:13px;border:1px solid #ffffff11;border-radius:13px;background:linear-gradient(145deg,#ffffff06,#ffffff02);transition:transform .2s,border-color .2s,background .2s}
+.achievement-card:hover{transform:translateY(-3px);border-color:#d0adff55}
+.achievement-card.unlocked{border-color:#ceb4ff42;background:linear-gradient(145deg,#c8afff17,#ffc5de0a 60%,#b5efde0b);box-shadow:inset 0 0 24px #d4b8ff08}
+.achievement-card.unlocked::after{content:"";position:absolute;width:90px;height:90px;right:-44px;top:-46px;border-radius:50%;background:#dfc5ff2c;filter:blur(16px);animation:achievement-glow 4s ease-in-out infinite alternate}
+.achievement-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border:1px solid #ceb3ff32;border-radius:11px;background:linear-gradient(145deg,#d4bdff20,#f4c9df14);color:#e1ccff;font-size:17px}
+.achievement-card.locked .achievement-icon{filter:grayscale(1);opacity:.48}
+.achievement-card strong{position:relative;z-index:1;font-size:10px;font-weight:700;color:#e8e2ef}
+.achievement-card p{position:relative;z-index:1;flex:1;margin:5px 0 9px;color:#918a98;font-size:9px;line-height:1.45}
+.achievement-progress{width:100%;height:3px;overflow:hidden;border-radius:4px;background:#ffffff13}
+.achievement-progress span{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#c3a6ff,#f3b9d6,#a8e8d4);transition:width .5s ease}
+.achievement-card small{margin-top:6px;color:#827b8a;font-size:7px;letter-spacing:.8px}
+.achievement-card.unlocked small{color:#ccb4e5}
+.profile-settings-section{border-top:1px solid #ffffff12;padding-top:22px}
+#profile-form{grid-template-columns:1fr 1fr;align-items:end}
+#profile-form .modal-actions{grid-column:1/-1}
+.profile-modal label{color:#b9b1c1}
+.profile-modal input,.profile-modal select{font-size:12px}
+.modal-actions{margin-top:2px}
+.credits-launch{display:flex;width:100%;align-items:center;gap:12px;margin-top:24px;padding:13px 15px;border:1px solid #d8c0f42e;border-radius:12px;background:linear-gradient(100deg,#c9aeff12,#f8c5dd0d,#b6eddd0c);color:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.credits-launch:hover{transform:translateY(-2px);border-color:#d8b8ff75}
+.credits-launch>span:first-child{color:#e0c3ff;font-size:21px}
+.credits-launch>span:nth-child(2){display:grid;gap:3px;flex:1}
+.credits-launch strong{font-size:11px}
+.credits-launch small{color:#9891a0;font-size:9px}
+.credits-launch>b{color:#d7b8fa;font-weight:400}
+.credits-backdrop{z-index:9;background:#08070cc9}
+.credits-page{position:relative;width:min(670px,calc(100vw - 32px));max-height:min(91dvh,850px);overflow:auto;padding:35px 48px 23px;border:1px solid #ffffff1a;border-radius:23px;background:radial-gradient(ellipse at 48% -4%,#bca2f125,transparent 36%),linear-gradient(150deg,#1d1925,#100f15 68%);box-shadow:0 26px 100px #000b;text-align:center;scrollbar-color:#78638f transparent;scrollbar-width:thin;animation:credits-arrive .4s cubic-bezier(.2,.8,.2,1) both}
+.credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
+.credits-logo .brand-mark{width:31px;height:31px}
+.credits-logo .brand-mark svg{width:21px}
+.credits-page>.profile-kicker{margin:0 auto 9px}
+.credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.6px}
+.credits-intro{max-width:410px;margin:12px auto 23px;color:#aaa2b1;font-size:11px;line-height:1.7}
+.credits-stack{display:grid;gap:10px;text-align:left}
+.credit-card{position:relative;display:flex;align-items:flex-start;gap:14px;overflow:hidden;padding:15px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(110deg,#cbb6ff0b,#ffc9df08,#b6eddd07)}
+.credit-icon{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #d7bcff35;border-radius:13px;background:#cbb2ff15;color:#e6d3ff;font-size:19px}
+.credit-cloud{color:#c6eee2;background:#b8e9dc12;border-color:#b8e9dc30}
+.credit-spark{color:#ffd2e4;background:#fac4dd12;border-color:#fac4dd30}
+.credit-card>div{position:relative;z-index:1}
+.credit-card .profile-kicker{font-size:7px;margin:1px 0 5px}
+.credit-card h3{margin:0;font:600 13px 'Space Grotesk',sans-serif}
+.credit-card p{margin:4px 0 7px;color:#a29aa9;font-size:9px;line-height:1.5}
+.credit-card a{display:inline-flex;align-items:center;gap:5px;color:#ddc3ff;font-size:9px;text-decoration:none}
+.credit-card a:hover{text-decoration:underline}
+.credit-glow{position:absolute;right:-43px;top:-64px;width:140px;height:140px;border-radius:50%;background:#d4baff16;filter:blur(32px);animation:achievement-glow 5s ease-in-out infinite alternate}
+.credits-back{margin-top:18px;border:1px solid #ffffff18;border-radius:8px;padding:8px 12px;background:#ffffff08;color:#ded6e6;font:500 10px 'DM Sans',sans-serif;cursor:pointer}
+.credits-back:hover{border-color:#d8b8ff66}
+.credits-constellation{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.credits-constellation i,.credits-constellation b,.credits-constellation span{position:absolute;color:#e3c9ff77;font-style:normal;text-shadow:0 0 14px #dbbdff;animation:credit-twinkle 4s ease-in-out infinite}
+.credits-constellation i{top:15%;left:10%;font-size:18px}
+.credits-constellation b{top:23%;right:9%;font-size:22px;animation-delay:-1s}
+.credits-constellation span{bottom:15%;left:8%;font-size:13px;animation-delay:-2.3s}
+body[data-theme="light"] .profile-modal{background:linear-gradient(145deg,#fff,#fbf8ff);color:#302939}
+body[data-theme="light"] .profile-hero p,body[data-theme="light"] .achievement-card p,body[data-theme="light"] .achievement-count{color:#7d7585}
+body[data-theme="light"] .profile-kicker{color:#8367a1}
+body[data-theme="light"] .profile-stat{border-color:#42354d1c;background:linear-gradient(130deg,#ddceff42,#ffe1ed50,#d6f7ed49)}
+body[data-theme="light"] .profile-stat span{color:#7e7687}
+body[data-theme="light"] .achievement-card{border-color:#46394e18;background:linear-gradient(145deg,#ffffffd8,#f7f1fc)}
+body[data-theme="light"] .achievement-card.unlocked{border-color:#a689c94d;background:linear-gradient(145deg,#e7dafa,#fff2f8 60%,#e8f8f2)}
+body[data-theme="light"] .achievement-card strong{color:#3a3042}
+body[data-theme="light"] .achievement-card small{color:#777080}
+body[data-theme="light"] .profile-settings-section{border-color:#40354b18}
+body[data-theme="light"] .profile-modal label{color:#625a6c}
+body[data-theme="light"] .credits-launch{border-color:#bba2d33d;background:linear-gradient(100deg,#eee4ff,#fff0f5,#e8f8f2);color:#362d40}
+body[data-theme="light"] .credits-launch small{color:#766d81}
+body[data-theme="light"] .credits-page{background:radial-gradient(ellipse at 48% -4%,#dbc7f94f,transparent 36%),linear-gradient(150deg,#fff,#f8f3fc 68%);border-color:#49395820}
+body[data-theme="light"] .credits-logo{color:#362d40}
+body[data-theme="light"] .credits-intro,body[data-theme="light"] .credit-card p{color:#746c7c}
+body[data-theme="light"] .credit-card{border-color:#4939581a;background:linear-gradient(110deg,#eee6fb,#fff2f7,#ebf9f4)}
+body[data-theme="light"] .credit-card h3{color:#382e43}
+body[data-theme="light"] .credit-card a{color:#7854a0}
+body[data-theme="light"] .credits-back{background:#fff;color:#493b58;border-color:#49395822}
+@keyframes achievement-orbit{to{transform:rotate(360deg)}}
+@keyframes achievement-glow{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+@keyframes stat-shimmer{0%,75%,100%{transform:translateX(-100%)}90%{transform:translateX(100%)}}
+@keyframes credit-twinkle{0%,100%{opacity:.28;transform:scale(.8) rotate(-8deg)}50%{opacity:.9;transform:scale(1.16) rotate(9deg)}}
+@keyframes credits-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:700px){.profile-page-scroll{padding:29px 20px 22px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement-card{min-height:135px}.profile-hero-orbit{right:4%;opacity:.6}.credits-page{padding:32px 22px 20px}.credits-constellation i{left:5%}.credits-constellation b{right:5%}.mode-control select{font-size:11px;max-width:142px}.style-option{font-size:10px;padding:7px 8px}}
+@media(max-width:390px){.profile-page-scroll{padding:25px 14px 18px}.achievement-grid{gap:7px}.achievement-card{padding:10px}.profile-stats{gap:6px}.profile-stat strong{font-size:20px}.mode-control>span{display:none}.mode-control select{max-width:128px;padding:7px 6px}.style-option{padding:7px 6px}.model-caption{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.profile-hero-orbit,.profile-stat::after,.achievement-card.unlocked::after,.credit-glow,.credits-constellation>*{animation:none}}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="Meet NeonMind, your fast, thoughtful AI sidekick.">
+  <title>NeonMind — your AI sidekick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="NeonMind home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 19 12l8.5 3-8.5 3-3 8.5L13 18l-8.5-3 8.5-3 3-8.5Z"/><path d="m25 3 1.3 3.7L30 8l-3.7 1.3L25 13l-1.3-3.7L20 8l3.7-1.3L25 3Z"/></svg></span>
+        <span>neon<span class="brand-light">mind</span></span>
+      </a>
+      <button class="new-chat" id="new-chat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="history-list" id="history-list"></div>
+      <div class="sidebar-bottom">
+        <div class="model-card"><span class="status-dot"></span><div><strong>Groq powered</strong><small>Fast by design</small></div><span class="bolt">ϟ</span></div>
+        <div class="profile"><div class="avatar-mini">N</div><div><strong>Your workspace</strong><small>Personal plan</small></div><span class="dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle sidebar">☰</button>
+        <div class="model-select"><span class="model-spark">✦</span> NeonMind <span class="model-version">AI</span><span class="chevron">⌄</span></div>
+        <div class="topbar-right"><span class="connection"><i></i> Online</span><a class="github-link" href="https://github.com/ItsStuffThatIMake/neonmind-ai" target="_blank" rel="noreferrer" aria-label="View project on GitHub">↗</a></div>
+      </header>
+
+      <section class="chat-area" id="chat-area">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span>✦</span><i></i><b></b></div>
+          <div class="eyebrow"><span></span> YOUR AI, IN A DIFFERENT LIGHT</div>
+          <h1>Big ideas start<br>with <span class="gradient-text">one question.</span></h1>
+          <p class="welcome-copy">A little curiosity goes a long way. What would you like to explore today?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me turn a big, vague idea into a practical step-by-step plan."><span class="suggestion-icon violet">✳</span><span><strong>Make a plan</strong><small>Turn an idea into action</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Teach me something surprising about the universe in a fun, simple way."><span class="suggestion-icon orange">◉</span><span><strong>Surprise me</strong><small>Learn something unexpected</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Give me five creative project ideas I can build this weekend."><span class="suggestion-icon blue">⌘</span><span><strong>Get creative</strong><small>Find a spark of inspiration</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Help me write a warm, clear message to someone I appreciate."><span class="suggestion-icon pink">♡</span><span><strong>Write something</strong><small>Find just the right words</small></span><b>↗</b></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer-tools"><span class="mode-label">PERSONALITY</span><div class="style-switch" role="group" aria-label="Response style"><button class="style-option active" data-style="balanced">Balanced</button><button class="style-option" data-style="creative">Creative</button><button class="style-option" data-style="concise">Concise</button></div><span class="tools-spacer"></span><span class="model-caption"><i></i> LLAMA 3.3</span></div>
+        <form class="composer" id="composer">
+          <textarea id="prompt" rows="1" placeholder="Ask anything..." aria-label="Message NeonMind"></textarea>
+          <div class="composer-bottom"><span class="hint">↵ to send <span>·</span> shift + ↵ for a new line</span><button class="send-button" id="send-button" aria-label="Send message" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 17 3l-4.8 14-2.6-5.6L3 9.5Zm6.6 1.9L17 3"/></svg></button></div>
+        </form>
+        <div class="disclaimer">NeonMind can make mistakes. Check important info. <span>Built for curious minds.</span></div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

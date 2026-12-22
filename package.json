@@ -1,0 +1,12 @@
+{
+  "name": "neonmind-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished, lightweight AI chat app powered by Groq.",
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  }
+}

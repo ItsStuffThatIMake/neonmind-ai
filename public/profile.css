@@ -12,7 +12,7 @@
 .profile-hero::before{content:"";position:absolute;inset:-34px -38px 0;background:radial-gradient(ellipse at 18% 0%,#d1b3ff30,transparent 55%),radial-gradient(ellipse at 82% 20%,#ffc4df1f,transparent 54%);pointer-events:none}
 .profile-hero>*{position:relative;z-index:1}
 .profile-hero .avatar-large{width:63px;height:63px;border:1px solid #ffffff24;border-radius:20px;font-size:23px;box-shadow:0 8px 28px #bb91f830}
-.profile-hero h2{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0 3px;font:600 25px 'Outfit',sans-serif;letter-spacing:-.7px}
+.profile-hero h2{max-width:560px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:5px 0 3px;font:600 25px 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif;letter-spacing:-.7px}
 .profile-hero p{margin:0;color:#97909f;font-size:11px}
 .profile-kicker{display:block;color:#b9a2d4;font-size:8px;font-weight:700;letter-spacing:1.55px}
 .profile-hero-orbit{position:absolute!important;right:9%;top:-19px;width:62px;height:62px;border:1px solid #d5b9ff25;border-radius:50%;animation:achievement-orbit 17s linear infinite}
@@ -23,11 +23,11 @@
 .profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
 .profile-stat{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:1px solid #ffffff12;border-radius:12px;background:linear-gradient(130deg,#d2b7ff0c,#ffcadf08,#b4edde08);position:relative;overflow:hidden}
 .profile-stat::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff000000 40%,#ffffff08 50%,transparent 65%);transform:translateX(-100%);animation:stat-shimmer 7s ease-in-out infinite}
-.profile-stat strong{font:600 23px 'Outfit',sans-serif;background:linear-gradient(100deg,#d3bbff,#ffc6df,#bceee1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.profile-stat strong{font:600 23px 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif;background:linear-gradient(100deg,#d3bbff,#ffc6df,#bceee1);background-clip:text;-webkit-background-clip:text;color:transparent}
 .profile-stat span{font-size:8px;letter-spacing:1.6px;color:#97909f;font-weight:700}
 .profile-section{margin-top:24px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:13px}
-.section-heading h3{margin:4px 0 0;font:600 17px 'Outfit',sans-serif}
+.section-heading h3{margin:4px 0 0;font:600 17px 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif}
 .achievement-count{color:#aaa2b2;font-size:10px}
 .achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .achievement-card{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:13px;border:1px solid #ffffff11;border-radius:13px;background:linear-gradient(145deg,#ffffff06,#ffffff02);transition:transform .2s,border-color .2s,background .2s}
@@ -57,9 +57,9 @@
 .credits-launch>b{color:#d7b8fa;font-weight:400}
 .credits-backdrop{z-index:9;background:#08070cc9}
 .credits-page{position:relative;width:min(670px,calc(100vw - 32px));max-height:min(91dvh,850px);overflow:auto;padding:35px 48px 23px;border:1px solid #ffffff1a;border-radius:23px;background:radial-gradient(ellipse at 48% -4%,#bca2f125,transparent 36%),linear-gradient(150deg,#1d1925,#100f15 68%);box-shadow:0 26px 100px #000b;text-align:center;scrollbar-color:#78638f transparent;scrollbar-width:thin;animation:credits-arrive .4s cubic-bezier(.2,.8,.2,1) both}
-.credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Outfit',sans-serif;letter-spacing:-.7px}
+.credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif;letter-spacing:-.7px}
 .credits-page>.profile-kicker{margin:0 auto 9px}
-.credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Outfit',sans-serif;letter-spacing:-1.6px}
+.credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif;letter-spacing:-1.6px}
 .credits-intro{max-width:410px;margin:12px auto 23px;color:#aaa2b1;font-size:11px;line-height:1.7}
 .credits-stack{display:grid;gap:10px;text-align:left}
 .credit-card{position:relative;display:flex;align-items:flex-start;gap:14px;overflow:hidden;padding:15px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(110deg,#cbb6ff0b,#ffc9df08,#b6eddd07)}
@@ -69,12 +69,12 @@
 .credit-spark{color:#ffd2e4;background:#fac4dd12;border-color:#fac4dd30}
 .credit-card>div{position:relative;z-index:1}
 .credit-card .profile-kicker{font-size:7px;margin:1px 0 5px}
-.credit-card h3{margin:0;font:600 13px 'Outfit',sans-serif}
+.credit-card h3{margin:0;font:600 13px 'Outfit','Trebuchet MS','Avenir Next',system-ui,sans-serif}
 .credit-card p{margin:4px 0 7px;color:#a29aa9;font-size:9px;line-height:1.5}
 .credit-card a{display:inline-flex;align-items:center;gap:5px;color:#ddc3ff;font-size:9px;text-decoration:none}
 .credit-card a:hover{text-decoration:underline}
 .credit-glow{position:absolute;right:-43px;top:-64px;width:140px;height:140px;border-radius:50%;background:#d4baff16;filter:blur(32px);animation:achievement-glow 5s ease-in-out infinite alternate}
-.credits-back{margin-top:18px;border:1px solid #ffffff18;border-radius:8px;padding:8px 12px;background:#ffffff08;color:#ded6e6;font:500 10px 'Manrope',sans-serif;cursor:pointer}
+.credits-back{margin-top:18px;border:1px solid #ffffff18;border-radius:8px;padding:8px 12px;background:#ffffff08;color:#ded6e6;font:500 10px 'Manrope','Avenir Next','Segoe UI',system-ui,sans-serif;cursor:pointer}
 .credits-back:hover{border-color:#d8b8ff66}
 .credits-constellation{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .credits-constellation i,.credits-constellation b,.credits-constellation span{position:absolute;color:#e3c9ff77;font-style:normal;text-shadow:0 0 14px #dbbdff;animation:credit-twinkle 4s ease-in-out infinite}
@@ -109,10 +109,10 @@ body[data-theme="light"] .credits-back{background:#fff;color:#493b58;border-colo
 @media(max-width:700px){.profile-page-scroll{padding:29px 20px 22px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement-card{min-height:135px}.profile-hero-orbit{right:4%;opacity:.6}.credits-page{padding:32px 22px 20px}.credits-constellation i{left:5%}.credits-constellation b{right:5%}.mode-control select{font-size:11px;max-width:142px}.style-option{font-size:10px;padding:7px 8px}}
 @media(max-width:390px){.profile-page-scroll{padding:25px 14px 18px}.achievement-grid{gap:7px}.achievement-card{padding:10px}.profile-stats{gap:6px}.profile-stat strong{font-size:20px}.mode-control>span{display:none}.mode-control select{max-width:128px;padding:7px 6px}.style-option{padding:7px 6px}.model-caption{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.profile-hero-orbit,.profile-stat::after,.achievement-card.unlocked::after,.credit-glow,.credits-constellation>*{animation:none}}
-.route-shell{position:fixed;z-index:6;inset:0;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 16px 42px;background:radial-gradient(ellipse at 50% 0%,#1d1728,#0b0b10 65%);scrollbar-color:#78638f transparent;scrollbar-width:thin}
-.route-shell[hidden]{display:none}
-body[data-page="profile"] .app-shell,body[data-page="achievements"] .app-shell,body[data-page="credits"] .app-shell{display:none}
-body[data-page="credits"] .auth-gate{display:none}
+.route-shell{position:fixed;z-index:6;inset:0;display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:30px 16px 42px;background:radial-gradient(ellipse at 50% 0%,#1d1728,#0b0b10 65%);scrollbar-color:#78638f transparent;scrollbar-width:thin}
+html[data-page="profile"] #profile-page,body[data-page="profile"] #profile-page,html[data-page="achievements"] #achievements-page,body[data-page="achievements"] #achievements-page,html[data-page="credits"] #credits-page,body[data-page="credits"] #credits-page{display:flex}
+html[data-page="profile"] body .app-shell,body[data-page="profile"] .app-shell,html[data-page="achievements"] body .app-shell,body[data-page="achievements"] .app-shell,html[data-page="credits"] body .app-shell,body[data-page="credits"] .app-shell{display:none}
+html[data-page="credits"] body .auth-gate,body[data-page="credits"] .auth-gate{display:none}
 .profile-route-card,.achievements-route-card{width:min(900px,100%);max-height:none;overflow:visible;padding:0}
 .profile-page-scroll{max-height:none;overflow:visible}
 .page-back{display:inline-flex;align-items:center;gap:7px;margin:0 0 25px;padding:8px 11px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff07;color:#d9c9ed;font-size:11px;text-decoration:none;transition:background .18s,border-color .18s}
@@ -121,7 +121,8 @@ body[data-page="credits"] .auth-gate{display:none}
 .credits-route-shell{padding-top:clamp(20px,5vh,50px)}
 .credits-page{max-height:none;overflow:visible;margin:auto}
 .credits-back{display:inline-flex;text-decoration:none}
-.sidebar-page-link{display:flex;align-items:center;gap:10px;margin:17px 3px 14px;padding:10px;border:1px solid #d5b9ff20;border-radius:8px;background:linear-gradient(100deg,#c7a8ff0b,#f2c5e40a,#b4edde08);color:#cdb9e4;font-size:11px;text-decoration:none;transition:background .2s,border-color .2s}
+.sidebar-page-links{display:grid;gap:6px;margin:17px 3px 14px}
+.sidebar-page-link{display:flex;align-items:center;gap:10px;margin:0;padding:10px;border:1px solid #d5b9ff20;border-radius:8px;background:linear-gradient(100deg,#c7a8ff0b,#f2c5e40a,#b4edde08);color:#cdb9e4;font-size:11px;text-decoration:none;transition:background .2s,border-color .2s}
 .sidebar-page-link span{color:#e1c8ff;font-size:15px}
 .sidebar-page-link:hover{border-color:#d5b9ff55;background:#c7a8ff15}
 .profile-button{color:inherit;text-decoration:none;cursor:pointer}

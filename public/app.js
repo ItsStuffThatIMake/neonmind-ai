@@ -738,9 +738,6 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.body.dataset.page = currentPage;
-$('#profile-page').hidden = currentPage !== 'profile';
-$('#achievements-page').hidden = currentPage !== 'achievements';
-$('#credits-page').hidden = currentPage !== 'credits';
 setAuthMode('signin');
 setTheme('dark');
 renderProfile();

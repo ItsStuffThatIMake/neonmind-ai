@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#0b0b10">
   <meta name="description" content="Meet NeonMind, your fast, thoughtful AI sidekick.">
   <title>NeonMind — your AI sidekick</title>
+  <script>
+    (() => {
+      const path = location.pathname.replace(/\/+$/, '') || '/';
+      document.documentElement.dataset.page = ['/credits', '/profile', '/achievements'].includes(path) ? path.slice(1) : 'chat';
+    })();
+  </script>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +34,10 @@
       <button class="new-chat" id="new-chat"><span>＋</span> New chat <kbd>⌘ K</kbd></button>
       <div class="side-label">YOUR SPACE</div>
       <div class="history-list" id="history-list"></div>
-      <a class="sidebar-page-link" href="/credits"><span>✧</span> Credits &amp; about</a>
+      <nav class="sidebar-page-links" aria-label="NeonMind pages">
+        <a class="sidebar-page-link" href="/credits"><span>✧</span> Credits &amp; about</a>
+        <a class="sidebar-page-link" href="/achievements"><span>◉</span> Achievements</a>
+      </nav>
       <div class="sidebar-bottom">
         <div class="model-card"><span class="status-dot"></span><div><strong>Your AI space</strong><small>Made for curious minds</small></div><span class="bolt">✦</span></div>
         <a class="profile profile-button" id="profile-button" href="/profile" aria-disabled="true">
@@ -112,7 +121,7 @@
     </div>
   </section>
 
-  <main class="route-shell" id="profile-page" hidden>
+  <main class="route-shell" id="profile-page">
     <section class="profile-modal profile-route-card" aria-labelledby="profile-title">
       <div class="profile-page-scroll">
         <a class="page-back" href="/">← Back to your AI space</a>
@@ -138,7 +147,7 @@
       </div>
     </section>
   </main>
-  <main class="route-shell" id="achievements-page" hidden>
+  <main class="route-shell" id="achievements-page">
     <section class="profile-modal achievements-route-card" aria-labelledby="achievements-title">
       <div class="profile-page-scroll">
         <a class="page-back" href="/profile">← Back to your profile</a>
@@ -159,7 +168,7 @@
       </div>
     </section>
   </main>
-  <main class="route-shell credits-route-shell" id="credits-page" hidden>
+  <main class="route-shell credits-route-shell" id="credits-page">
     <section class="credits-page" aria-labelledby="credits-title">
       <div class="credits-constellation" aria-hidden="true"><i>✦</i><b>✧</b><span>✦</span></div>
       <div class="credits-logo"><img class="brand-image brand-image-dark" src="/brand-dark.png" alt="NeonMind"><img class="brand-image brand-image-light" src="/brand-light.png" alt="" aria-hidden="true"></div>
@@ -168,7 +177,7 @@
       <p class="credits-intro">NeonMind is a small, independent AI chat project made for curious minds, thoughtful questions, and big ideas.</p>
       <div class="credits-stack">
         <article class="credit-card"><span class="credit-icon credit-brain">✦</span><div><span class="profile-kicker">THE THINKING ENGINE</span><h3>AI by Groq</h3><p>Fast language-model responses help power your conversations.</p><a href="https://groq.com/" target="_blank" rel="noreferrer">Discover Groq <span>↗</span></a></div><i class="credit-glow"></i></article>
-        <article class="credit-card"><span class="credit-icon credit-search">⌕</span><div><span class="profile-kicker">FRESH FACTS, WITH SOURCES</span><h3>Web search by DuckDuckGo</h3><p>When enabled, factual questions are sent to DuckDuckGo for current results and linked sources.</p><a href="https://duckduckgo.com/" target="_blank" rel="noreferrer">Discover DuckDuckGo <span>↗</span></a></div><i class="credit-glow"></i></article>
+        <article class="credit-card"><span class="credit-icon credit-search">⌕</span><div><span class="profile-kicker">FRESH FACTS, WITH SOURCES</span><h3>Live web search by Groq</h3><p>Groq’s built-in browser search checks factual questions against current web results and source links.</p><a href="https://groq.com/" target="_blank" rel="noreferrer">Discover Groq <span>↗</span></a></div><i class="credit-glow"></i></article>
         <article class="credit-card"><span class="credit-icon credit-cloud">◌</span><div><span class="profile-kicker">YOUR DIGITAL HOME</span><h3>Accounts by Supabase</h3><p>Authentication and private cloud storage keep your profile and chats in sync.</p><a href="https://supabase.com/" target="_blank" rel="noreferrer">Discover Supabase <span>↗</span></a></div><i class="credit-glow"></i></article>
         <article class="credit-card"><span class="credit-icon credit-spark">✧</span><div><span class="profile-kicker">BUILT WITH CURIOSITY</span><h3>NeonMind, by ItsStuffThatIMake</h3><p>See how the project is made, explore its code, or follow what comes next.</p><a href="https://github.com/ItsStuffThatIMake/neonmind-ai" target="_blank" rel="noreferrer">Visit the GitHub project <span>↗</span></a></div><i class="credit-glow"></i></article>
       </div>

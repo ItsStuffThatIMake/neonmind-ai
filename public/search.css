@@ -1,4 +1,4 @@
-.web-search-toggle{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff06;color:#a49baa;font:600 11px 'Manrope',sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.web-search-toggle{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff06;color:#a49baa;font:600 11px 'Manrope','Avenir Next','Segoe UI',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
 .web-search-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round}
 .web-search-toggle b{border-radius:5px;padding:3px 5px;background:#ffffff0b;color:#8e8796;font-size:9px;font-weight:600}
 .web-search-toggle.active{border-color:#c8adff56;background:linear-gradient(110deg,#c9adff19,#f4c2dd12,#aceada12);color:#e0d0f4}

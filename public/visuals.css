@@ -1,7 +1,11 @@
 :root{--purple:#c7adff;--pink:#f5bbd7}
 .model-card strong{font-size:10px!important}.model-card small{font-size:9px!important}
-.brand-mark{background:linear-gradient(135deg,#c8b7ff,#ffbdd6 52%,#bceee1);background-size:180% 180%;animation:logo-shimmer 8s ease-in-out infinite;box-shadow:0 0 25px #c7adff46}
-.brand-mark svg{filter:drop-shadow(0 1px 2px #4e3a65)}
+.brand-image{display:none;width:158px;height:36px;object-position:center}
+.brand-image-dark{display:block;object-fit:cover}
+.brand-image-light{object-fit:contain}
+body[data-theme="light"] .brand-image-dark{display:none}
+body[data-theme="light"] .brand-image-light{display:block}
+.auth-brand .brand-image,.credits-logo .brand-image{width:166px;height:38px}
 .main-panel{background:radial-gradient(ellipse at 18% 19%,#705c8c42 0%,transparent 34%),radial-gradient(ellipse at 83% 67%,#744d7140 0%,transparent 34%),radial-gradient(ellipse at 55% 0%,#35324a 0%,#0b0b10 57%)}
 .ambient-field{position:absolute;z-index:0;inset:65px 0 0;overflow:hidden;pointer-events:none}
 .topbar,.chat-area,.composer-wrap{position:relative;z-index:1}
@@ -36,7 +40,6 @@ body[data-theme="light"] .welcome-orb::after{border-color:#a782c64a}
 body[data-theme="light"] .message-content pre{background:#eee9f4;border-color:#31273d1a}
 body[data-theme="light"] .message-content code{background:#eee3fb;border-color:#b99bd633}
 body[data-theme="light"] .message-content blockquote{color:#62596c}
-@keyframes logo-shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes orb-drift{0%{transform:translate3d(-12px,-8px,0) scale(.92)}100%{transform:translate3d(24px,18px,0) scale(1.12)}}
 @keyframes sparkle{0%,100%{opacity:.28;transform:scale(.75) rotate(-12deg)}50%{opacity:.95;transform:scale(1.18) rotate(12deg)}}
 @keyframes welcome-float{0%,100%{translate:0 0;rotate:-7deg}50%{translate:0 -8px;rotate:-3deg}}

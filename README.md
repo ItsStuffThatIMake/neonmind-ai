@@ -37,4 +37,5 @@ Deploy this repository as a Node web service on a host such as Render. Set the s
 - Conversation modes: General, Schoolwork, Work, Writing, and Coding
 - User-selectable dark and light themes, saved to the profile
 - Responsive interface, animated pastel ambient graphics, first-prompt chat summaries, conversation starters, larger response controls, Markdown-formatted replies, and custom SVG branding/favicon
+- Official NeonMind transparent wordmark variants and a cropped brand icon favicon
 - No server-side npm dependencies; uses Node.js built-ins and Supabase's browser client

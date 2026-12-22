@@ -58,8 +58,6 @@
 .credits-backdrop{z-index:9;background:#08070cc9}
 .credits-page{position:relative;width:min(670px,calc(100vw - 32px));max-height:min(91dvh,850px);overflow:auto;padding:35px 48px 23px;border:1px solid #ffffff1a;border-radius:23px;background:radial-gradient(ellipse at 48% -4%,#bca2f125,transparent 36%),linear-gradient(150deg,#1d1925,#100f15 68%);box-shadow:0 26px 100px #000b;text-align:center;scrollbar-color:#78638f transparent;scrollbar-width:thin;animation:credits-arrive .4s cubic-bezier(.2,.8,.2,1) both}
 .credits-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 25px;color:#f6f3fa;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:-.7px}
-.credits-logo .brand-mark{width:31px;height:31px}
-.credits-logo .brand-mark svg{width:21px}
 .credits-page>.profile-kicker{margin:0 auto 9px}
 .credits-page h2{position:relative;z-index:1;margin:0;font:600 clamp(31px,6vw,43px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.6px}
 .credits-intro{max-width:410px;margin:12px auto 23px;color:#aaa2b1;font-size:11px;line-height:1.7}
